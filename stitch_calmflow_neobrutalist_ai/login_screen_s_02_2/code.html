@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | CalmFlow AI</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#faffea",
+                        "primary": "#b60059",
+                        "surface-container-highest": "#e2e2e2",
+                        "primary-fixed-dim": "#ffb1c4",
+                        "tertiary": "#406600",
+                        "on-primary-container": "#fffbff",
+                        "on-secondary-fixed-variant": "#004f4f",
+                        "on-primary": "#ffffff",
+                        "on-background": "#1b1b1b",
+                        "on-tertiary-fixed": "#112000",
+                        "tertiary-fixed": "#a8f928",
+                        "surface-dim": "#dadada",
+                        "on-error": "#ffffff",
+                        "primary-container": "#e30071",
+                        "surface-bright": "#f9f9f9",
+                        "background": "#f9f9f9",
+                        "secondary-fixed": "#00fbfb",
+                        "tertiary-container": "#538100",
+                        "on-tertiary-fixed-variant": "#314f00",
+                        "surface-tint": "#ba005b",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-primary-fixed-variant": "#8f0044",
+                        "inverse-surface": "#303030",
+                        "surface-container-high": "#e8e8e8",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#ffb1c4",
+                        "on-primary-fixed": "#3f001a",
+                        "on-secondary-container": "#006e6e",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#e5bcc5",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#8fdb00",
+                        "on-secondary-fixed": "#002020",
+                        "surface": "#f9f9f9",
+                        "secondary-fixed-dim": "#00dddd",
+                        "on-surface": "#1b1b1b",
+                        "on-surface-variant": "#5c3f46",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#ffd9e1",
+                        "outline": "#906e76",
+                        "secondary": "#006a6a",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container": "#eeeeee",
+                        "secondary-container": "#00f8f8",
+                        "surface-container-low": "#f3f3f3",
+                        "neobrutalist-green": "#ADFF2F"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin": "48px",
+                        "stack-md": "24px",
+                        "stack-lg": "48px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "display-xl": ["Space Grotesk"],
+                        "body-lg": ["JetBrains Mono"],
+                        "body-sm": ["JetBrains Mono"],
+                        "label-bold": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "display-xl": ["96px", {"lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-bold": ["12px", {"lineHeight": "1.0", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .neobrutalist-shadow {
+            box-shadow: 12px 12px 0px 0px rgba(0,0,0,1);
+        }
+        .neobrutalist-button-shadow {
+            box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+        }
+        .neobrutalist-button-shadow:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+        }
+        .neobrutalist-button-shadow:active {
+            transform: translate(8px, 8px);
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+        }
+        .focus-ring-shadow:focus {
+            outline: none;
+            box-shadow: 8px 8px 0px 0px #ADFF2F;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex items-center justify-center p-gutter font-body-lg text-on-background">
+<!-- Auth Card Shell -->
+<div class="relative w-full max-w-md bg-neobrutalist-green border-4 border-black p-stack-lg neobrutalist-shadow transition-all">
+<!-- Logo Section -->
+<div class="flex justify-center mb-stack-lg">
+<img alt="CalmFlow AI Logo" class="h-24 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA6l147XfRG236VrhKhCDN2E1BIBdumY3coKzrBmGXYIyBb3Ki9X-VnQzjkzdWUazym3mRfUGoYK07gNd4M7jv0rVEj9RMW_6Drd1oCFm2ENoobzkXMzuuYodLbPQ1DuA4LvyleoPS_DX3k6bYfiml7nZBN27gtNJlyRlTxjeh3vyQXGnw8bIFfdul-kyQqCyJ9Hl6kW-fRSXiSbFjTH7d3rpWn6U6qDjL6xwTrPWX9HdA9sEHPrTh5qRRp-7oisnS2-s5t2qzwVc"/>
+</div>
+<div class="text-center mb-stack-lg">
+<h1 class="font-headline-md text-headline-md text-on-background mb-2">ACCESS SYSTEM</h1>
+<div class="inline-block relative">
+<span class="font-label-bold text-label-bold bg-black text-white px-3 py-1">CALMFLOW_AI_V2.1</span>
+<!-- Squiggle Accent -->
+<svg class="absolute -bottom-4 left-0 w-full h-4 text-primary" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0 10 Q 25 20, 50 10 T 100 10" fill="none" stroke="currentColor" stroke-width="4"></path>
+</svg>
+</div>
+</div>
+<form action="#" class="space-y-stack-md">
+<!-- Email Field -->
+<div class="space-y-unit">
+<label class="font-label-bold text-label-bold block" for="email">IDENTITY_ID (EMAIL)</label>
+<div class="relative">
+<input class="w-full bg-white border-4 border-black px-4 py-3 font-body-lg focus-ring-shadow transition-all placeholder:text-on-surface-variant/50" id="email" placeholder="user@calmflow.ai" type="email"/>
+<span class="material-symbols-outlined absolute right-4 top-3.5 text-black">alternate_email</span>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-unit">
+<label class="font-label-bold text-label-bold block" for="password">SECRET_KEY (PASSWORD)</label>
+<div class="relative">
+<input class="w-full bg-white border-4 border-black px-4 py-3 font-body-lg focus-ring-shadow transition-all placeholder:text-on-surface-variant/50" id="password" placeholder="••••••••" type="password"/>
+<span class="material-symbols-outlined absolute right-4 top-3.5 text-black">lock</span>
+</div>
+</div>
+<div class="flex justify-between items-center py-2">
+<label class="flex items-center gap-2 cursor-pointer group">
+<div class="relative w-6 h-6 border-4 border-black bg-white group-hover:bg-secondary-container transition-colors">
+<input class="absolute inset-0 opacity-0 cursor-pointer peer" type="checkbox"/>
+<div class="hidden peer-checked:block absolute inset-0 bg-primary"></div>
+</div>
+<span class="font-label-bold text-label-bold">REMEMBER_ME</span>
+</label>
+<a class="font-label-bold text-label-bold underline decoration-4 decoration-primary/30 hover:decoration-primary transition-all" href="#">FORGOT_KEY?</a>
+</div>
+<!-- Primary Login Button -->
+<button class="w-full bg-primary text-on-primary font-headline-md text-headline-md py-4 border-4 border-black neobrutalist-button-shadow flex items-center justify-center gap-3" type="submit">
+                INITIALIZE
+                <span class="material-symbols-outlined text-4xl">bolt</span>
+</button>
+<!-- Divider -->
+<div class="flex items-center gap-4 py-stack-sm">
+<div class="h-1 bg-black flex-grow"></div>
+<span class="font-label-bold text-label-bold">OR_CONNECT_VIA</span>
+<div class="h-1 bg-black flex-grow"></div>
+</div>
+<!-- OAuth Buttons Stack -->
+<div class="grid grid-cols-1 gap-stack-sm">
+<button class="bg-white text-on-background font-label-bold text-label-bold py-3 border-4 border-black neobrutalist-button-shadow flex items-center justify-center gap-2 hover:bg-surface-container transition-all" type="button">
+<img alt="Google" class="w-5 h-5" src=""/>
+                    AUTHENTICATE_WITH_GOOGLE
+                </button>
+</div>
+</form>
+<div class="mt-stack-lg text-center">
+<p class="font-body-sm text-body-sm">
+                NO_ACCESS_CREDENTIALS? 
+                <a class="font-label-bold underline decoration-4 decoration-tertiary-container hover:text-tertiary transition-colors" href="#">REQUEST_ACCOUNT</a>
+</p>
+</div>
+<!-- Decorative Arrow -->
+<div class="absolute -right-16 top-1/2 hidden lg:block transform -rotate-12">
+<svg class="text-primary" fill="none" height="60" viewbox="0 0 60 60" width="60">
+<path d="M10 30H50M50 30L40 20M50 30L40 40" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path>
+</svg>
+<p class="font-label-bold text-label-bold bg-white border-2 border-black p-1 mt-2 rotate-12">START_FLOW</p>
+</div>
+</div>
+<!-- Background Accents (Neobrutalist Dots/Grids) -->
+<div class="fixed inset-0 -z-10 opacity-10 pointer-events-none" style="background-image: radial-gradient(#000 2px, transparent 0); background-size: 32px 32px;"></div>
+</body></html>

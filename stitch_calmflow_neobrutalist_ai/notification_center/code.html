@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CalmFlow AI - Notification Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&amp;family=Space+Mono:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "surface-tint": "#a900a9",
+            "primary-container": "#ff00ff",
+            "on-tertiary-container": "#013300",
+            "primary-fixed-dim": "#ffabf3",
+            "tertiary-fixed-dim": "#02e600",
+            "background": "#fff7f9",
+            "tertiary": "#026e00",
+            "secondary-fixed": "#e0e0ff",
+            "on-tertiary-fixed": "#002200",
+            "secondary": "#0001c0",
+            "on-primary-fixed": "#380038",
+            "secondary-container": "#080cff",
+            "tertiary-fixed": "#77ff61",
+            "primary-fixed": "#ffd7f5",
+            "on-primary": "#ffffff",
+            "inverse-primary": "#ffabf3",
+            "primary": "#a900a9",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#810081",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#ffeff8",
+            "error-container": "#ffdad6",
+            "on-secondary-container": "#b6baff",
+            "surface-container-high": "#fae1f2",
+            "surface-container-highest": "#f4dcec",
+            "on-tertiary": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#bec2ff",
+            "inverse-surface": "#3b2c38",
+            "on-surface-variant": "#564052",
+            "on-secondary-fixed": "#00006e",
+            "surface-variant": "#f4dcec",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#015300",
+            "surface-dim": "#ebd3e4",
+            "on-surface": "#251723",
+            "on-background": "#251723",
+            "surface": "#fff7f9",
+            "outline-variant": "#dcbed4",
+            "surface-container": "#ffe7f7",
+            "on-secondary-fixed-variant": "#0000ef",
+            "outline": "#897083",
+            "tertiary-container": "#03a900",
+            "on-primary-container": "#510051",
+            "inverse-on-surface": "#ffebf8",
+            "surface-bright": "#fff7f9",
+            "neobrutalist-orange": "#FF8C00",
+            "neobrutalist-green": "#00FF41"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "24px",
+            "margin": "32px",
+            "xs": "8px",
+            "sm": "16px",
+            "md": "32px",
+            "unit": "4px",
+            "lg": "64px",
+            "xl": "128px"
+          },
+          "fontFamily": {
+            "display-xl": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "body-md": ["Space Mono"],
+            "label-sm": ["Space Mono"],
+            "body-lg": ["Space Mono"],
+            "headline-md": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "display-xl": ["120px", {"lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+            "headline-lg": ["64px", {"lineHeight": "100%", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "150%", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "100%", "fontWeight": "700"}],
+            "body-lg": ["18px", {"lineHeight": "150%", "fontWeight": "400"}],
+            "headline-md": ["32px", {"lineHeight": "110%", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 700, 'GRAD' 0, 'opsz' 48;
+    }
+    .hard-shadow { box-shadow: 8px 8px 0px 0px rgba(0,0,0,1); }
+    .hard-shadow-sm { box-shadow: 4px 4px 0px 0px rgba(0,0,0,1); }
+    .active-hover:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0px 0px rgba(0,0,0,1); transition: all 0.1s linear; }
+    .active-click:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0px 0px rgba(0,0,0,1); }
+  </style>
+</head>
+<body class="bg-background font-body-md text-on-background m-0 p-0 overflow-x-hidden">
+<!-- Side Navigation Bar (Hidden on Mobile) -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col z-40 bg-surface h-full w-72 border-r-4 border-on-background shadow-[8px_0px_0px_0px_rgba(0,0,0,1)] hidden md:flex">
+<div class="p-md">
+<div class="font-display-xl text-headline-md text-on-surface underline decoration-tertiary-container decoration-4 mb-xl">CalmFlow AI</div>
+<nav class="flex flex-col gap-xs">
+<a class="flex items-center gap-4 p-4 m-2 text-on-surface-variant hover:bg-surface-variant hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-transform duration-100 ease-linear" href="../main_dashboard/code.html">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-body-lg text-body-lg font-bold">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 p-4 m-2 text-on-surface-variant hover:bg-surface-variant hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-transform duration-100 ease-linear" href="../ai_priority_engine/code.html">
+<span class="material-symbols-outlined">checklist</span>
+<span class="font-body-lg text-body-lg font-bold">Tasks</span>
+</a>
+<a class="bg-tertiary-container text-on-tertiary-container border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex items-center gap-4 p-4 m-2" href="../notification_center/code.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="font-body-lg text-body-lg font-bold">Alerts</span>
+</a>
+<a class="flex items-center gap-4 p-4 m-2 text-on-surface-variant hover:bg-surface-variant hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-transform duration-100 ease-linear" href="../ai_daily_briefing/code.html">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-body-lg text-body-lg font-bold">AI Assistant</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-md border-t-4 border-on-background">
+<button class="w-full py-sm bg-primary border-4 border-on-background hard-shadow-sm text-on-primary font-bold active-click active-hover mb-md">
+        New Workflow
+      </button>
+<div class="flex flex-col gap-xs">
+<a class="flex items-center gap-4 p-2 text-on-surface-variant hover:translate-x-1 transition-all" href="../404_not_found/code.html">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-sm text-label-sm">Help</span>
+</a>
+<a class="flex items-center gap-4 p-2 text-on-surface-variant hover:translate-x-1 transition-all" href="../landing_page/code.html">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-sm text-label-sm">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 left-0 md:left-72 z-30 bg-background flex justify-between items-center px-margin py-xs w-full border-b-4 border-on-background shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+<div class="flex items-center gap-sm">
+<span class="md:hidden material-symbols-outlined text-headline-md">menu</span>
+<h1 class="font-display-xl text-headline-md tracking-tighter text-on-background">NOTIFICATIONS</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="relative p-2 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all active:scale-95">
+<span class="material-symbols-outlined text-headline-md">notifications</span>
+<span class="absolute top-0 right-0 w-4 h-4 bg-primary-container border-2 border-on-background"></span>
+</button>
+<button class="p-2 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all active:scale-95">
+<span class="material-symbols-outlined text-headline-md">settings</span>
+</button>
+<div class="w-12 h-12 bg-surface-container-highest border-4 border-on-background overflow-hidden">
+<img alt="User avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg9XWNGmGfMFLlYJXcCTOtq6pTIdUvZ8AnaisQEHQXpit7wE7q9A7I9KuLklexfUTTslugKxmT2S2JMUyqWn8KRn6IHPcIWxsiEORqd8hXJTDRyaQVZtbaLnKffjUECiteJpQlPMW-GocN50LIB8mjzDlk-n-U63w8TqR59aHGoB6YzxJ131_q-XWrgkE2yW28VjP2BjV3qRiXn8JnofSfv623a002aBmVXUAlnMbU_BAJeTpJkUons7duRkhfO97v38rXGpw2jCk"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 md:pl-72 min-h-screen">
+<div class="max-w-6xl mx-auto p-margin">
+<!-- Notification Center Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Header & Filter Section -->
+<div class="lg:col-span-12 mb-sm">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md border-b-4 border-on-background pb-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg uppercase mb-xs">Stay Sharp.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Your AI is processing. These are the critical nodes requiring your immediate focus. Everything else is noise.</p>
+</div>
+<div class="flex gap-xs">
+<button class="px-md py-xs bg-primary-container border-4 border-on-background hard-shadow-sm font-bold active-click">ALL (12)</button>
+<button class="px-md py-xs bg-white border-4 border-on-background hard-shadow-sm font-bold active-click hover:bg-surface-variant transition-colors">CRITICAL (3)</button>
+</div>
+</div>
+</div>
+<!-- Priority Alert: High Visibility -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- High Priority Notification -->
+<div class="bg-neobrutalist-orange p-md border-4 border-on-background hard-shadow stagger-offset-1">
+<div class="flex items-start gap-md">
+<div class="w-16 h-16 bg-white border-4 border-on-background flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm bg-on-background text-white px-2 mb-2 inline-block">SYSTEM_CRITICAL</span>
+<span class="font-label-sm text-label-sm">2m AGO</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase mb-sm leading-none">Workflow Overload Detected</h3>
+<p class="font-body-lg text-body-lg mb-md">The 'Product Launch' sequence is consuming 85% of allocated AI tokens. Auto-scaling recommended to prevent latency spikes.</p>
+<div class="flex gap-sm">
+<button class="bg-on-background text-white px-md py-sm border-2 border-on-background active-click font-bold">SCALE NOW</button>
+<button class="bg-white text-on-background px-md py-sm border-4 border-on-background active-click font-bold">DISMISS</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Medium Priority Notification -->
+<div class="bg-white p-md border-4 border-on-background hard-shadow translate-x-4">
+<div class="flex items-start gap-md">
+<div class="w-16 h-16 bg-primary-container border-4 border-on-background flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-headline-md">auto_awesome</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm bg-on-secondary-container text-on-background px-2 mb-2 inline-block">AI_INSIGHT</span>
+<span class="font-label-sm text-label-sm">15m AGO</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase mb-sm leading-none">New Task Correlation</h3>
+<p class="font-body-md text-body-md mb-md">CalmFlow detected a pattern between your 'Email Outreach' and 'Lead Scoring' workflows. We've drafted a consolidated logic gate for your review.</p>
+<div class="flex gap-sm">
+<button class="bg-tertiary-container text-white px-md py-sm border-2 border-on-background active-click font-bold">VIEW DRAFT</button>
+</div>
+</div>
+</div>
+</div>
+<!-- standard Notification -->
+<div class="bg-surface-container-highest p-md border-4 border-on-background hard-shadow -translate-x-2">
+<div class="flex items-start gap-md">
+<div class="w-16 h-16 bg-secondary-fixed border-4 border-on-background flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-headline-md">groups</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm bg-on-background text-white px-2 mb-2 inline-block">TEAM_UPDATE</span>
+<span class="font-label-sm text-label-sm">1h AGO</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase mb-sm leading-none">Team Milestone Reached</h3>
+<p class="font-body-md text-body-md">Sarah completed the 'Documentation Refactor' sprint. 450 lines of code optimized by CalmFlow AI core.</p>
+</div>
+</div>
+</div>
+<!-- Alert with Doodly Accent -->
+<div class="relative bg-white p-md border-4 border-on-background hard-shadow translate-y-4">
+<div class="absolute -top-12 right-10 hidden md:block">
+<svg fill="none" height="60" viewbox="0 0 100 60" width="100" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 50C25 45 45 55 60 40C75 25 85 10 90 5" stroke="black" stroke-linecap="round" stroke-width="3"></path>
+<path d="M80 5H92V17" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+</svg>
+<div class="absolute -top-16 right-0 bg-primary-container border-2 border-on-background px-2 py-1 font-label-sm text-xs rotate-3">CHECK THIS!</div>
+</div>
+<div class="flex items-start gap-md">
+<div class="w-16 h-16 bg-neobrutalist-green border-4 border-on-background flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm bg-on-background text-white px-2 mb-2 inline-block">WEEKLY_DIGEST</span>
+<span class="font-label-sm text-label-sm">4h AGO</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase mb-sm leading-none">Calmness Score: 98/100</h3>
+<p class="font-body-md text-body-md mb-md">Your organization levels are peak brutalism. AI interference was minimal this week. Keep the flow aggressive.</p>
+<button class="underline decoration-4 decoration-primary font-bold">DOWNLOAD REPORT</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Stats/Settings -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<div class="bg-secondary-container text-on-secondary-container p-md border-4 border-on-background hard-shadow">
+<h4 class="font-headline-md text-headline-md uppercase border-b-4 border-on-background pb-xs mb-md">ANALYTICS FEED</h4>
+<div class="space-y-md">
+<div class="flex justify-between items-center bg-white/20 p-sm border-2 border-on-background">
+<span class="font-label-sm uppercase">Active Triggers</span>
+<span class="text-headline-md">24</span>
+</div>
+<div class="flex justify-between items-center bg-white/20 p-sm border-2 border-on-background">
+<span class="font-label-sm uppercase">Avg. Response</span>
+<span class="text-headline-md">0.4s</span>
+</div>
+<div class="flex justify-between items-center bg-white/20 p-sm border-2 border-on-background">
+<span class="font-label-sm uppercase">AI Efficiency</span>
+<span class="text-headline-md">92%</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-md border-4 border-on-background hard-shadow relative">
+<h4 class="font-headline-md text-headline-md uppercase border-b-4 border-on-background pb-xs mb-md">SETTINGS</h4>
+<div class="space-y-md">
+<label class="flex items-center gap-sm cursor-pointer group">
+<div class="w-8 h-8 border-4 border-on-background bg-neobrutalist-green flex items-center justify-center">
+<span class="material-symbols-outlined text-on-background">check</span>
+</div>
+<span class="font-body-md group-hover:underline">Instant Push</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<div class="w-8 h-8 border-4 border-on-background bg-white"></div>
+<span class="font-body-md group-hover:underline">Weekly Email</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<div class="w-8 h-8 border-4 border-on-background bg-neobrutalist-green flex items-center justify-center">
+<span class="material-symbols-outlined text-on-background">check</span>
+</div>
+<span class="font-body-md group-hover:underline">Desktop Banners</span>
+</label>
+</div>
+<button class="mt-md w-full py-xs border-4 border-on-background bg-white hard-shadow-sm font-bold active-click">SAVE PREFERENCES</button>
+</div>
+<!-- Aesthetic Graphic Placeholder -->
+<div class="w-full h-64 border-4 border-on-background relative overflow-hidden hard-shadow">
+<img class="w-full h-full object-cover" data-alt="A neobrutalist digital art composition with sharp geometric planes, intense blocks of pink and blue, and heavy black architectural lines. The lighting is harsh and high-contrast, avoiding any soft gradients or shadows, creating a raw and industrial aesthetic that feels aggressively organized and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcgMCmdiNYOrp8JpLrYV9Ug3biU4KrvFqDVawZPn_Ge01y_VhkrxDF8ZlqPuw1Z17J3CGi0VbSVHXk4bc6XRTyMMdLYBPrjKoSQwJcIWuUUIWeIn_yEJ9uDP0WKgevesJW79ojveyNEYTMvvj7gHaRrABCLU6o2luMGRhEjyJRobmOo6LR8AqRc8QNnzo9jtF724ugC4bbWGyjto_cJuywGS7xeY2vjMn-KxTytaz8TYWREbzSagTIPax0nQDhFtoAaoFDPaV837w"/>
+<div class="absolute inset-0 flex items-center justify-center mix-blend-difference">
+<span class="text-white font-display-xl text-headline-md border-4 border-white p-2">CALM</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-background border-t-4 border-on-background flex justify-around items-center py-xs md:hidden z-50">
+<a href="../main_dashboard/code.html" class="flex flex-col items-center p-xs">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-[10px] font-bold uppercase">Home</span>
+</a>
+<a href="../notification_center/code.html" class="flex flex-col items-center p-xs text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="text-[10px] font-bold uppercase">Alerts</span>
+</a>
+<a href="../main_dashboard/code.html" class="flex flex-col items-center p-xs -mt-8 bg-primary border-4 border-on-background w-14 h-14 justify-center hard-shadow-sm">
+<span class="material-symbols-outlined text-white">add</span>
+</a>
+<a href="../ai_priority_engine/code.html" class="flex flex-col items-center p-xs">
+<span class="material-symbols-outlined">checklist</span>
+<span class="text-[10px] font-bold uppercase">Tasks</span>
+</a>
+<a href="../weekly_analytics/code.html" class="flex flex-col items-center p-xs">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold uppercase">Setup</span>
+</a>
+</nav>
+</body></html>

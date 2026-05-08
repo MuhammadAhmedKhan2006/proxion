@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CalmFlow AI | Micro-Task Decomposer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#02e600",
+                        "surface-dim": "#ebd3e4",
+                        "primary-fixed-dim": "#ffabf3",
+                        "surface-container-highest": "#f4dcec",
+                        "secondary-fixed": "#e0e0ff",
+                        "background": "#fff7f9",
+                        "on-surface-variant": "#564052",
+                        "on-primary-container": "#510051",
+                        "tertiary-fixed": "#77ff61",
+                        "on-primary-fixed-variant": "#810081",
+                        "outline": "#897083",
+                        "on-tertiary-fixed": "#002200",
+                        "on-background": "#251723",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#251723",
+                        "on-tertiary-container": "#013300",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#380038",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#080cff",
+                        "surface-container-high": "#fae1f2",
+                        "surface-bright": "#fff7f9",
+                        "inverse-primary": "#ffabf3",
+                        "surface-variant": "#f4dcec",
+                        "outline-variant": "#dcbed4",
+                        "primary": "#a900a9",
+                        "secondary": "#0001c0",
+                        "inverse-on-surface": "#ffebf8",
+                        "on-secondary-fixed-variant": "#0000ef",
+                        "on-secondary-container": "#b6baff",
+                        "secondary-fixed-dim": "#bec2ff",
+                        "primary-fixed": "#ffd7f5",
+                        "inverse-surface": "#3b2c38",
+                        "on-secondary-fixed": "#00006e",
+                        "surface-tint": "#a900a9",
+                        "surface-container": "#ffe7f7",
+                        "surface-container-low": "#ffeff8",
+                        "primary-container": "#ff00ff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#015300",
+                        "on-error": "#ffffff",
+                        "surface": "#fff7f9",
+                        "tertiary-container": "#03a900",
+                        "tertiary": "#026e00",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "16px",
+                        "md": "32px",
+                        "xs": "8px",
+                        "margin": "32px",
+                        "lg": "64px",
+                        "gutter": "24px",
+                        "xl": "128px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Space Mono"],
+                        "body-lg": ["Space Mono"],
+                        "display-xl": ["Space Grotesk"],
+                        "label-sm": ["Space Mono"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "150%", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "150%", "fontWeight": "400"}],
+                        "display-xl": ["120px", {"lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "100%", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "110%", "fontWeight": "700"}],
+                        "headline-lg": ["64px", {"lineHeight": "100%", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neobrutal-shadow {
+            box-shadow: 8px 8px 0px 0px #000000;
+        }
+        .neobrutal-shadow-sm {
+            box-shadow: 4px 4px 0px 0px #000000;
+        }
+        .neobrutal-shadow-active {
+            box-shadow: 2px 2px 0px 0px #000000;
+        }
+        .torn-edge {
+            clip-path: polygon(0% 0%, 100% 0%, 100% 92%, 98% 95%, 95% 92%, 92% 97%, 88% 93%, 85% 98%, 80% 94%, 75% 97%, 70% 93%, 65% 98%, 60% 94%, 55% 97%, 50% 92%, 45% 98%, 40% 94%, 35% 97%, 30% 92%, 25% 98%, 20% 94%, 15% 97%, 10% 93%, 5% 98%, 0% 94%);
+        }
+        .torn-edge-top {
+            clip-path: polygon(0% 6%, 5% 2%, 10% 7%, 15% 3%, 20% 6%, 25% 2%, 30% 8%, 35% 3%, 40% 6%, 45% 2%, 50% 8%, 55% 3%, 60% 6%, 65% 2%, 70% 7%, 75% 3%, 80% 6%, 85% 2%, 90% 7%, 95% 3%, 100% 6%, 100% 100%, 0% 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-margin py-xs bg-background border-b-4 border-on-background shadow-[0px_8px_0px_0px_rgba(0,0,0,1)]">
+<div class="flex items-center gap-xs">
+<span class="font-headline-lg text-headline-lg text-primary uppercase tracking-tighter">CalmFlow AI</span>
+<span class="material-symbols-outlined text-primary scale-150 ml-xs" data-icon="bolt">bolt</span>
+</div>
+<div class="hidden md:flex gap-md">
+<nav class="flex gap-md">
+<a class="text-primary font-bold border-b-4 border-primary hover:bg-primary-container transition-all duration-100" href="#">Workflows</a>
+<a class="text-on-surface-variant font-medium hover:bg-primary-container transition-all duration-100 px-xs py-1" href="#">AI Agents</a>
+<a class="text-on-surface-variant font-medium hover:bg-primary-container transition-all duration-100 px-xs py-1" href="#">Analytics</a>
+</nav>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined cursor-pointer hover:scale-110" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:scale-110" data-icon="settings">settings</span>
+<div class="w-10 h-10 border-4 border-on-background bg-secondary-fixed overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnQ-JLUAH0GpW-cYRXOuXZstxegtN813ZmAHyofb-8adhCWLcqEM9e3IwJuQHTT9XWQ5HLL0dbx2F5fBU7QXOq8FJ2KeYRJdkD8sCeVVHBryDOYzMAQYVxuFKky-ANSFuTlMcjcyp57HF8u1XbtL4P3s1v9vRjMgfUbu0FTgu8HcfU8RnGXDhDS-zCwXBCABkLcL_WvSjQEEtovbk83OXTgYI9ef8G41YH4jBMlWkf9KnyTwH-0wI2mlkIzZs2pA40oDMq_qQdlKI"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin py-lg space-y-xl">
+<!-- Hero Section: Input Zone -->
+<section class="relative">
+<div class="absolute -top-10 -left-6 rotate-[-2deg] z-10 bg-tertiary-fixed text-on-tertiary-fixed px-sm py-xs border-4 border-on-background font-headline-md neobrutal-shadow-sm">
+                TASK DECOMPOSER
+            </div>
+<div class="bg-surface-container-lowest border-4 border-on-background neobrutal-shadow p-0 overflow-hidden">
+<div class="torn-edge bg-primary-fixed p-md pt-lg border-b-4 border-on-background">
+<h2 class="font-headline-md text-headline-md mb-xs">What's the big mission?</h2>
+<p class="font-body-md mb-md">Drop your massive, overwhelming task here. We'll chew it up into manageable bits.</p>
+</div>
+<div class="p-md space-y-md">
+<div class="relative">
+<textarea class="w-full min-h-[150px] p-md border-4 border-on-background bg-white font-body-md focus:bg-tertiary-fixed-dim focus:outline-none transition-colors" placeholder="e.g. Launch a full-scale marketing campaign for a new coffee brand..."></textarea>
+<!-- Doodly Squiggles -->
+<svg class="absolute -right-4 -bottom-4 w-12 h-12 text-secondary pointer-events-none" viewbox="0 0 100 100">
+<path d="M10,10 Q40,90 90,10" fill="none" stroke="currentColor" stroke-width="6"></path>
+</svg>
+</div>
+<div class="flex flex-wrap gap-md items-center justify-between">
+<div class="flex gap-sm">
+<div class="flex items-center gap-xs px-sm py-xs bg-secondary-fixed border-4 border-on-background font-label-sm">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+                                CRITICAL THINKING ON
+                            </div>
+<div class="flex items-center gap-xs px-sm py-xs bg-surface-container-highest border-4 border-on-background font-label-sm">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+                                ESTIMATES INCLUDED
+                            </div>
+</div>
+<button class="bg-primary-container text-on-primary-container px-lg py-sm font-bold border-4 border-on-background neobrutal-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all uppercase tracking-widest text-headline-md">
+                            DECOMPOSE NOW
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Processing State -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-md items-center">
+<div class="col-span-1 md:col-span-2 space-y-md">
+<div class="flex items-center gap-md">
+<h3 class="font-headline-md">AI IS CRUNCHING...</h3>
+<div class="animate-bounce">
+<span class="material-symbols-outlined text-headline-lg text-primary" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+</div>
+<!-- Progress Bar: Aggressive Neon Pink Block -->
+<div class="w-full h-12 border-4 border-on-background bg-white relative overflow-hidden neobrutal-shadow-sm">
+<div class="absolute top-0 left-0 h-full bg-primary-container w-2/3 border-r-4 border-on-background"></div>
+<div class="absolute inset-0 flex items-center justify-center font-bold text-on-background tracking-tighter">
+                        67% ANALYZED
+                    </div>
+</div>
+<div class="flex gap-sm">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed border-2 border-on-background px-xs font-label-sm">EXTRACTING NOUNS</div>
+<div class="bg-secondary-fixed text-on-secondary-fixed border-2 border-on-background px-xs font-label-sm">MAPPING DEPENDENCIES</div>
+<div class="bg-primary-fixed text-on-primary-fixed border-2 border-on-background px-xs font-label-sm">CALCULATING LOE</div>
+</div>
+</div>
+<div class="border-4 border-on-background p-md bg-secondary-container text-on-secondary-container neobrutal-shadow-sm rotate-1 flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-display-xl opacity-30" data-icon="auto_awesome">auto_awesome</span>
+<p class="font-headline-md leading-tight">AGRESSIVELY ORGANIZING YOUR CHAOS</p>
+</div>
+</section>
+<!-- Results Zone: Staggered Subtask Cards -->
+<section class="space-y-md relative">
+<div class="flex items-end gap-sm mb-lg">
+<h2 class="font-headline-lg border-b-8 border-tertiary-fixed leading-none">THE BLUEPRINT</h2>
+<span class="material-symbols-outlined scale-150 mb-2" data-icon="account_tree">account_tree</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter relative">
+<!-- Subtask 1 -->
+<div class="md:col-span-5 bg-white border-4 border-on-background neobrutal-shadow p-md hover:translate-y-[-4px] transition-transform z-10">
+<div class="flex justify-between items-start mb-sm">
+<div class="bg-on-background text-white px-xs font-label-sm">TASK_01</div>
+<span class="material-symbols-outlined" data-icon="priority_high">priority_high</span>
+</div>
+<h4 class="font-headline-md mb-xs">Brand Identity Audit</h4>
+<p class="font-body-md text-on-surface-variant mb-md">Analyze current competitors and define the unique "vibe" of the coffee brand.</p>
+<div class="border-t-4 border-on-background pt-sm flex justify-between items-center">
+<div class="font-bold">4 HRS</div>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-on-background bg-primary-fixed"></div>
+<div class="w-8 h-8 rounded-full border-2 border-on-background bg-secondary-fixed"></div>
+</div>
+</div>
+</div>
+<!-- Doodle Arrow 1 -->
+<div class="hidden md:block md:col-span-1 self-center">
+<svg class="w-full text-on-background" viewbox="0 0 100 50">
+<path d="M0,25 Q50,0 100,25" fill="none" stroke="currentColor" stroke-dasharray="8,8" stroke-width="4"></path>
+<path d="M90,15 L100,25 L90,35" fill="none" stroke="currentColor" stroke-width="4"></path>
+</svg>
+</div>
+<!-- Subtask 2 -->
+<div class="md:col-span-6 bg-tertiary-fixed text-on-tertiary-fixed border-4 border-on-background neobrutal-shadow p-md translate-y-md hover:translate-y-0 transition-transform">
+<div class="flex justify-between items-start mb-sm">
+<div class="bg-on-background text-white px-xs font-label-sm">TASK_02</div>
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+<h4 class="font-headline-md mb-xs text-on-tertiary-fixed">Visual Styleboard</h4>
+<p class="font-body-md text-on-tertiary-fixed-variant mb-md">Curation of imagery, typography, and color palette based on audit findings.</p>
+<div class="border-t-4 border-on-background pt-sm flex justify-between items-center text-on-tertiary-fixed">
+<div class="font-bold">8 HRS</div>
+<span class="material-symbols-outlined" data-icon="brush">brush</span>
+</div>
+</div>
+<!-- Subtask 3 - Staggered -->
+<div class="md:col-start-2 md:col-span-4 bg-primary-fixed border-4 border-on-background neobrutal-shadow p-md -rotate-1 z-20 mt-md">
+<div class="flex justify-between items-start mb-sm">
+<div class="bg-on-background text-white px-xs font-label-sm">TASK_03</div>
+<span class="material-symbols-outlined" data-icon="star">star</span>
+</div>
+<h4 class="font-headline-md mb-xs">Copywriting Core</h4>
+<p class="font-body-md mb-md">Drafting 15 punchy headlines and 5 brand story variants.</p>
+<div class="border-t-4 border-on-background pt-sm flex justify-between items-center">
+<div class="font-bold">12 HRS</div>
+<div class="bg-white border-2 border-on-background px-xs text-label-sm">VITAL</div>
+</div>
+</div>
+<!-- Subtask 4 -->
+<div class="md:col-span-6 bg-white border-4 border-on-background neobrutal-shadow p-md hover:translate-x-2 transition-transform mt-md">
+<div class="flex justify-between items-start mb-sm">
+<div class="bg-on-background text-white px-xs font-label-sm">TASK_04</div>
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</div>
+<h4 class="font-headline-md mb-xs">Social Media Mapping</h4>
+<p class="font-body-md text-on-surface-variant mb-md">Creating a 30-day content calendar across 4 primary platforms.</p>
+<div class="border-t-4 border-on-background pt-sm flex justify-between items-center">
+<div class="font-bold">6 HRS</div>
+<div class="flex gap-xs">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="bg-on-background text-background p-lg torn-edge-top neobrutal-shadow flex flex-col md:flex-row justify-between items-center gap-md">
+<div>
+<h2 class="font-headline-lg text-primary-fixed mb-xs">READY TO EXECUTE?</h2>
+<p class="font-body-lg">Export these tasks directly to your workflow manager or archive them for later.</p>
+</div>
+<div class="flex gap-md">
+<button class="bg-white text-on-background px-md py-sm font-bold border-4 border-on-background neobrutal-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center gap-xs">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                    EXPORT TO LINEAR
+                </button>
+<button class="bg-tertiary-fixed text-on-tertiary-fixed px-md py-sm font-bold border-4 border-on-background neobrutal-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center gap-xs">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                    ARCHIVE PLAN
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg px-margin flex flex-col md:flex-row justify-between items-center gap-md bg-on-background border-t-4 border-on-background">
+<div class="flex flex-col gap-xs">
+<span class="font-headline-md text-headline-md text-primary-fixed">CalmFlow AI</span>
+<p class="font-body-md text-surface-variant">© 2024 CalmFlow AI. Brutally Productive.</p>
+</div>
+<div class="flex gap-md">
+<a class="text-surface-variant hover:text-primary-fixed-dim transition-colors underline decoration-4" href="#">Privacy</a>
+<a class="text-surface-variant hover:text-primary-fixed-dim transition-colors underline decoration-4" href="#">Terms</a>
+<a class="text-surface-variant hover:text-primary-fixed-dim transition-colors underline decoration-4" href="#">API Docs</a>
+</div>
+</footer>
+<!-- Side Nav for Web (Contextual) -->
+<aside class="hidden xl:flex fixed left-0 top-0 h-full w-64 flex-col gap-md p-sm z-40 bg-surface border-r-4 border-on-background shadow-[8px_0px_0px_0px_rgba(0,0,0,1)] pt-[100px]">
+<div class="mb-lg px-sm">
+<h4 class="font-headline-md text-on-surface">CalmFlow AI</h4>
+<p class="font-body-md opacity-70">Aggressively Organized</p>
+</div>
+<nav class="flex flex-col gap-sm">
+<a class="flex items-center gap-sm px-sm py-xs border-2 border-on-background bg-tertiary-container text-on-tertiary-container shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] translate-x-[2px] translate-y-[2px] transition-transform duration-75 scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs border-2 border-transparent text-on-surface hover:bg-secondary-fixed-dim hover:border-on-background hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-sm">AI Agents</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs border-2 border-transparent text-on-surface hover:bg-secondary-fixed-dim hover:border-on-background hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-label-sm">Workflows</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs border-2 border-transparent text-on-surface hover:bg-secondary-fixed-dim hover:border-on-background hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-sm">Analytics</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs border-2 border-transparent text-on-surface hover:bg-secondary-fixed-dim hover:border-on-background hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm">Archive</span>
+</a>
+</nav>
+<div class="mt-auto p-sm">
+<button class="w-full bg-primary text-white font-bold py-sm border-4 border-on-background neobrutal-shadow-sm hover:translate-y-1 hover:shadow-none transition-all uppercase text-label-sm">
+                New Workflow
+            </button>
+</div>
+</aside>
+</body></html>

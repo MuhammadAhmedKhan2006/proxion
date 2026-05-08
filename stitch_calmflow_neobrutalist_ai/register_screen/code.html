@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Register - CalmFlow AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "surface-tint": "#a900a9",
+                    "primary-container": "#ff00ff",
+                    "on-tertiary-container": "#013300",
+                    "primary-fixed-dim": "#ffabf3",
+                    "tertiary-fixed-dim": "#02e600",
+                    "background": "#fff7f9",
+                    "tertiary": "#026e00",
+                    "secondary-fixed": "#e0e0ff",
+                    "on-tertiary-fixed": "#002200",
+                    "secondary": "#0001c0",
+                    "on-primary-fixed": "#380038",
+                    "secondary-container": "#080cff",
+                    "tertiary-fixed": "#77ff61",
+                    "primary-fixed": "#ffd7f5",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#ffabf3",
+                    "primary": "#a900a9",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#810081",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#ffeff8",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#b6baff",
+                    "surface-container-high": "#fae1f2",
+                    "surface-container-highest": "#f4dcec",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#bec2ff",
+                    "inverse-surface": "#3b2c38",
+                    "on-surface-variant": "#564052",
+                    "on-secondary-fixed": "#00006e",
+                    "surface-variant": "#f4dcec",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#015300",
+                    "surface-dim": "#ebd3e4",
+                    "on-surface": "#251723",
+                    "on-background": "#251723",
+                    "surface": "#fff7f9",
+                    "outline-variant": "#dcbed4",
+                    "surface-container": "#ffe7f7",
+                    "on-secondary-fixed-variant": "#0000ef",
+                    "outline": "#897083",
+                    "tertiary-container": "#03a900",
+                    "on-primary-container": "#510051",
+                    "inverse-on-surface": "#ffebf8",
+                    "surface-bright": "#fff7f9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin": "32px",
+                    "xs": "8px",
+                    "sm": "16px",
+                    "md": "32px",
+                    "unit": "4px",
+                    "lg": "64px",
+                    "xl": "128px"
+            },
+            "fontFamily": {
+                    "display-xl": ["Space Grotesk"],
+                    "headline-lg": ["Space Grotesk"],
+                    "body-md": ["Space Mono"],
+                    "label-sm": ["Space Mono"],
+                    "body-lg": ["Space Mono"],
+                    "headline-md": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "display-xl": ["120px", {"lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-lg": ["64px", {"lineHeight": "100%", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "150%", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "100%", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "150%", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "110%", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .neobrutalist-shadow {
+            box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+        }
+        .neobrutalist-shadow-sm {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .neobrutalist-shadow-hover:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+        }
+        .neobrutalist-shadow-active:active {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .jagged-meter {
+            clip-path: polygon(0% 15%, 10% 35%, 20% 0%, 30% 45%, 40% 10%, 50% 50%, 60% 5%, 70% 40%, 80% 15%, 90% 55%, 100% 20%, 100% 80%, 90% 45%, 80% 85%, 70% 60%, 60% 95%, 50% 50%, 40% 90%, 30% 55%, 20% 100%, 10% 65%, 0% 85%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- Top Navigation Anchor -->
+<header class="bg-background w-full border-b-4 border-on-background flex justify-between items-center px-margin py-xs z-50 sticky top-0 neobrutalist-shadow">
+<div class="flex items-center gap-xs">
+<span class="font-display-xl text-headline-md tracking-tighter text-on-background uppercase font-bold">CalmFlow AI</span>
+</div>
+<div class="hidden md:flex gap-md items-center">
+<a href="../login_screen/code.html" class="text-on-surface-variant font-bold hover:text-primary transition-colors">LOGIN</a>
+<a href="../main_dashboard/code.html" class="bg-primary text-on-primary border-4 border-on-background px-sm py-xs neobrutalist-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all active:scale-95 duration-75 font-bold inline-block">GET STARTED</a>
+</div>
+</header>
+<main class="flex-grow flex items-center justify-center p-gutter relative">
+<!-- Background Doodles -->
+<div class="absolute top-20 left-10 hidden lg:block opacity-20 pointer-events-none">
+<svg height="200" viewbox="0 0 200 200" width="200">
+<path class="text-primary" d="M20,50 Q60,10 100,50 T180,50" fill="none" stroke="currentColor" stroke-width="4"></path>
+</svg>
+</div>
+<div class="absolute bottom-20 right-10 hidden lg:block opacity-20 pointer-events-none">
+<svg height="120" viewbox="0 0 240 120" width="240">
+<rect class="text-secondary" fill="none" height="80" stroke="currentColor" stroke-width="4" width="80" x="10" y="10"></rect>
+<path class="text-tertiary" d="M120,20 L220,100 M220,20 L120,100" fill="none" stroke="currentColor" stroke-width="4"></path>
+</svg>
+</div>
+<!-- Registration Card -->
+<div class="max-w-[480px] w-full bg-surface-container-lowest border-4 border-on-background p-md md:p-lg neobrutalist-shadow relative z-10">
+<div class="mb-md">
+<h1 class="font-headline-lg text-headline-lg mb-xs leading-none uppercase">JOIN THE FLOW</h1>
+<p class="font-body-lg text-on-surface-variant italic">Aggressively organizing your chaos.</p>
+<div class="h-1 w-24 bg-tertiary mt-sm border-2 border-on-background"></div>
+</div>
+<form class="space-y-sm">
+<!-- Full Name Field -->
+<div class="flex flex-col gap-2">
+<label class="font-bold text-on-background uppercase tracking-wider text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">person</span>
+                        Full Name
+                    </label>
+<input class="w-full bg-surface border-4 border-on-background p-sm text-on-background placeholder:text-outline font-body-md focus:ring-0 focus:border-on-background focus:bg-tertiary-fixed transition-all neobrutalist-shadow-hover outline-none" placeholder="John 'Chaos' Doe" type="text"/>
+</div>
+<!-- Email Field -->
+<div class="flex flex-col gap-2">
+<label class="font-bold text-on-background uppercase tracking-wider text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+                        Email Address
+                    </label>
+<input class="w-full bg-surface border-4 border-on-background p-sm text-on-background placeholder:text-outline font-body-md focus:ring-0 focus:border-on-background focus:bg-primary-fixed-dim transition-all neobrutalist-shadow-hover outline-none" placeholder="john@calmflow.ai" type="email"/>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-2 relative">
+<label class="font-bold text-on-background uppercase tracking-wider text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+                        Create Password
+                    </label>
+<input class="w-full bg-surface border-4 border-on-background p-sm text-on-background placeholder:text-outline font-body-md focus:ring-0 focus:border-on-background focus:bg-secondary-fixed transition-all neobrutalist-shadow-hover outline-none" placeholder="••••••••" type="password"/>
+<!-- Password Strength Meter (Doodle Style) -->
+<div class="mt-xs">
+<div class="flex justify-between items-center mb-1">
+<span class="text-xs font-bold font-label-sm text-secondary">STRENGTH: MEDIUM</span>
+<span class="text-xs font-bold font-label-sm text-on-surface-variant">MIN. 8 CHARS</span>
+</div>
+<div class="w-full h-8 bg-surface-variant border-2 border-on-background relative">
+<div class="absolute left-0 top-0 h-full bg-[#ff8c00] jagged-meter transition-all" style="width: 65%;"></div>
+</div>
+</div>
+</div>
+<!-- Checkbox -->
+<div class="flex items-start gap-sm mt-md">
+<label class="relative flex items-center cursor-pointer">
+<input class="peer h-8 w-8 border-4 border-on-background appearance-none checked:bg-tertiary-fixed transition-all rounded-none cursor-pointer" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-on-background text-2xl font-bold opacity-0 peer-checked:opacity-100 left-1 pointer-events-none">close</span>
+</label>
+<span class="text-sm font-body-md leading-tight">
+                        I AGREE TO THE <a class="underline font-bold text-primary" href="#">TERMS OF FLOW</a> AND PRIVACY POLICY. NO GRADIENTS ALLOWED.
+                    </span>
+</div>
+<!-- Action Button -->
+<a href="../main_dashboard/code.html" class="w-full mt-md bg-secondary text-on-secondary border-4 border-on-background p-sm font-headline-md text-headline-md uppercase neobrutalist-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all active:scale-95 active:shadow-none font-bold inline-block text-center">
+                    LAUNCH PROFILE
+                </a>
+</form>
+<div class="mt-md pt-md border-t-4 border-on-background flex flex-col items-center gap-xs">
+<span class="font-label-sm">ALREADY ON THE GRID?</span>
+<a href="../login_screen/code.html" class="font-bold text-on-background underline decoration-primary decoration-4 text-body-lg hover:text-primary transition-colors">LOG INTO ACCOUNT</a>
+</div>
+</div>
+<!-- Floating Accent Images -->
+<div class="fixed top-1/4 -right-20 rotate-12 hidden xl:block">
+<div class="bg-white border-4 border-on-background p-xs neobrutalist-shadow transform rotate-3">
+<img class="w-48 grayscale hover:grayscale-0 transition-all duration-300" data-alt="A vivid neobrutalist digital art illustration with sharp geometric shapes and high contrast colors. The aesthetic is raw and bold, featuring vibrant pink and deep black elements against a light background. Soft studio lighting highlights the sharp edges and physical textures without using any gradients or blurs." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_yZ57wgC2J3FX06PFvxayCseTNJAQg_ehjnD9G6Iw2IN7rs0-LjHsEdGlFb6l_Ix2nYKseZpK_aQL3i65G7srZYBAf4qM_8iEuQhnzB7M7sDpCZF20hbffeEm9EHP8mtqJoc-kMUuuHxOV3oTgSd8vXcTE7z6VLJ5F9CrmclYd436XfXwNrj3TuoLSltyVsgocUjqt12dTNV7O-zt1Rfwzk5Lp-jUL5LAiGprbpxlNKpqyXnekBVJDLAVrqro4ueHIJd4_55HxkU"/>
+</div>
+</div>
+<div class="fixed bottom-1/4 -left-20 -rotate-12 hidden xl:block">
+<div class="bg-white border-4 border-on-background p-xs neobrutalist-shadow transform -rotate-6">
+<img class="w-48 grayscale hover:grayscale-0 transition-all duration-300" data-alt="Abstract neobrutalist design composition showcasing a series of layered, high-impact rectangular forms. The lighting is direct and high-contrast, creating deep black shadows that define the physical depth. The color palette uses bright toxic green and electric blue accents to create a sense of organized technological chaos." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKsmf4IHyPRb1rH97hicrXOxE6UVFmJp5l5-lY_UObohEL0wQscZKVoYT2Mv1BjrBqHzRZXAdgG--KzTEfx-ggcVDARUITKkkApdNqnje6-LKg_qLwc0SvXgbZI3fvCVcqFCmM2FiQp2TXOIf8oRDuL4PGbmLR4knOux-jn8Q054gKyvnoWGJxwgt_BYSHatW7gHiOa_MlzvISITtZyjlv_eBiXD_pX8xLjhc4g0ZXq0rhXJW20gUf_uKNHOl9hwYdwZ5OwqzFw5s"/>
+</div>
+</div>
+</main>
+<!-- Footer Identity -->
+<footer class="w-full border-t-4 border-on-background p-md bg-surface-container-highest flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex flex-col gap-1 items-center md:items-start">
+<span class="font-display-xl text-headline-md tracking-tighter uppercase font-extrabold">CalmFlow</span>
+<span class="font-label-sm uppercase tracking-[0.2em]">All Rights Reserved. No Blurs.</span>
+</div>
+<div class="flex gap-sm">
+<div class="h-12 w-12 border-4 border-on-background flex items-center justify-center bg-primary text-on-primary neobrutalist-shadow-sm hover:-translate-y-1 transition-transform cursor-pointer">
+<span class="material-symbols-outlined">alternate_email</span>
+</div>
+<div class="h-12 w-12 border-4 border-on-background flex items-center justify-center bg-secondary text-on-secondary neobrutalist-shadow-sm hover:-translate-y-1 transition-transform cursor-pointer">
+<span class="material-symbols-outlined">chat</span>
+</div>
+<div class="h-12 w-12 border-4 border-on-background flex items-center justify-center bg-tertiary-container text-on-tertiary-container neobrutalist-shadow-sm hover:-translate-y-1 transition-transform cursor-pointer">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+</div>
+</footer>
+</body></html>

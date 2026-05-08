@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CalmFlow AI - Aggressively Organized</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "surface-tint": "#a900a9",
+                        "primary-container": "#ff00ff",
+                        "on-tertiary-container": "#013300",
+                        "primary-fixed-dim": "#ffabf3",
+                        "tertiary-fixed-dim": "#02e600",
+                        "background": "#fff7f9",
+                        "tertiary": "#026e00",
+                        "secondary-fixed": "#e0e0ff",
+                        "on-tertiary-fixed": "#002200",
+                        "secondary": "#0001c0",
+                        "on-primary-fixed": "#380038",
+                        "secondary-container": "#080cff",
+                        "tertiary-fixed": "#77ff61",
+                        "primary-fixed": "#ffd7f5",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#ffabf3",
+                        "primary": "#a900a9",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#810081",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#ffeff8",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#b6baff",
+                        "surface-container-high": "#fae1f2",
+                        "surface-container-highest": "#f4dcec",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#bec2ff",
+                        "inverse-surface": "#3b2c38",
+                        "on-surface-variant": "#564052",
+                        "on-secondary-fixed": "#00006e",
+                        "surface-variant": "#f4dcec",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#015300",
+                        "surface-dim": "#ebd3e4",
+                        "on-surface": "#251723",
+                        "on-background": "#251723",
+                        "surface": "#fff7f9",
+                        "outline-variant": "#dcbed4",
+                        "surface-container": "#ffe7f7",
+                        "on-secondary-fixed-variant": "#0000ef",
+                        "outline": "#897083",
+                        "tertiary-container": "#03a900",
+                        "on-primary-container": "#510051",
+                        "inverse-on-surface": "#ffebf8",
+                        "surface-bright": "#fff7f9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin": "32px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "md": "32px",
+                        "unit": "4px",
+                        "lg": "64px",
+                        "xl": "128px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"],
+                        "body-md": ["Space Mono"],
+                        "label-sm": ["Space Mono"],
+                        "body-lg": ["Space Mono"],
+                        "headline-md": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["120px", {"lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "headline-lg": ["64px", {"lineHeight": "100%", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "150%", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "100%", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "150%", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "110%", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neobrutalist-shadow {
+            box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+        }
+        .neobrutalist-shadow-sm {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .neobrutalist-shadow-hover:hover {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+            transform: translate(4px, 4px);
+        }
+        .active-interaction:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<nav class="fixed top-0 z-50 w-full bg-background border-b-4 border-on-background flex justify-between items-center px-margin py-xs h-20 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+<div class="flex items-center gap-sm">
+<span class="font-display-xl text-headline-md tracking-tighter text-on-background uppercase">CalmFlow AI</span>
+</div>
+<div class="hidden md:flex items-center gap-md">
+<a class="text-primary font-bold font-body-lg uppercase hover:translate-x-[2px] hover:translate-y-[2px] transition-all" href="#features">Product</a>
+<a class="text-on-surface-variant font-body-lg uppercase hover:translate-x-[2px] hover:translate-y-[2px] transition-all" href="#features">Features</a>
+<a class="text-on-surface-variant font-body-lg uppercase hover:translate-x-[2px] hover:translate-y-[2px] transition-all" href="../register_screen/code.html">Get Started</a>
+<a href="../login_screen/code.html" class="bg-primary-container text-on-primary-container border-4 border-on-background px-sm py-xs font-bold uppercase neobrutalist-shadow-sm active:scale-95 duration-75 inline-block">Start Now</a>
+</div>
+<div class="flex items-center gap-sm md:hidden">
+<span class="material-symbols-outlined text-headline-md">menu</span>
+</div>
+</nav>
+<main class="pt-24 px-gutter md:px-margin">
+<!-- Hero Section -->
+<section class="min-h-[819px] flex flex-col justify-center items-start relative mb-xl">
+<div class="z-10 max-w-5xl">
+<h1 class="font-display-xl text-display-xl uppercase leading-[0.9] mb-md break-words">
+                    Aggressively <br/> <span class="bg-primary-container border-4 border-on-background px-xs neobrutalist-shadow-sm">Organized</span>
+</h1>
+<p class="font-body-lg text-headline-md max-w-2xl mb-lg border-l-4 border-tertiary-container pl-sm italic">
+                    AI that stops the chaos. Reclaim your focus with high-impact, brutalist workflows that don't apologize for efficiency.
+                </p>
+<div class="flex flex-wrap gap-md">
+<a href="../login_screen/code.html" class="bg-primary text-on-primary border-4 border-on-background px-lg py-sm font-headline-md uppercase neobrutalist-shadow hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all active:scale-95 inline-block">
+                        Start Now
+                    </a>
+<a href="../register_screen/code.html" class="bg-white text-on-background border-4 border-on-background px-lg py-sm font-headline-md uppercase neobrutalist-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all inline-block">
+                        Sign Up
+                    </a>
+</div>
+</div>
+<!-- Hero Decorative Image -->
+<div class="absolute right-0 top-1/2 -translate-y-1/2 hidden xl:block w-1/3 h-[500px] border-4 border-on-background bg-secondary rotate-3 neobrutalist-shadow overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125 mix-blend-multiply" data-alt="A high-contrast digital abstract scene featuring sharp geometric shapes and bold architectural lines. The lighting is harsh and dramatic, reflecting a modern neobrutalist aesthetic. Colors are dominated by deep blues, vibrant pinks, and stark blacks. The composition is asymmetrical and high-impact, suggesting a sophisticated yet raw technological landscape suitable for a futuristic AI brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlWeftFe9b_GhDwfFnGlJsxmkLhe22tt5wqLuEXQFcaqWGXjdnFpd7R-WU1w7njBzItqSh1XMCrZcp53P6i5sJV0eUYjTRsgC1pHQnNxLEW-nb6_-X6tRaI4ksy6arBsKMXowucEwctVLKGl19WpgXBtYCnqsmshRnTrvQmE7zglAYxom1fjaXUGQK91AnJWpOlNHUNRMfD3ivWBsO301pWro28w-EtlvCxznRN7k-ZLlQvOeA_ePyENVNe9Pdi7v0YGVo9Qkc6I0"/>
+<div class="absolute inset-0 border-[16px] border-on-background pointer-events-none"></div>
+</div>
+<!-- SVG Doodles -->
+<svg class="absolute bottom-0 right-1/4 w-32 h-32 text-tertiary-container opacity-50 -z-10" viewbox="0 0 100 100">
+<path d="M10,10 Q50,90 90,10" fill="none" stroke="currentColor" stroke-dasharray="8,8" stroke-width="4"></path>
+</svg>
+</section>
+<!-- Feature Grid Section -->
+<section class="mb-xl">
+<div class="flex items-center gap-sm mb-lg">
+<div class="h-1 bg-on-background flex-grow"></div>
+<h2 class="font-headline-lg text-headline-lg uppercase whitespace-nowrap">Core Engines</h2>
+<div class="h-1 bg-on-background flex-grow"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg p-unit">
+<!-- Card 1: Blue/Secondary -->
+<div class="bg-secondary-fixed border-4 border-on-background p-md neobrutalist-shadow -rotate-1 hover:rotate-0 transition-transform flex flex-col gap-sm">
+<div class="w-16 h-16 bg-secondary border-4 border-on-background flex items-center justify-center text-on-secondary">
+<span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase border-b-4 border-on-background pb-xs">Neural Flow</h3>
+<p class="font-body-md text-body-lg">Self-healing task pipelines that adapt to your team's erratic speed. No more manual rescheduling.</p>
+</div>
+<!-- Card 2: Pink/Primary (Offset) -->
+<div class="bg-primary-fixed border-4 border-on-background p-md neobrutalist-shadow translate-y-8 md:translate-y-12 rotate-2 hover:rotate-0 transition-transform flex flex-col gap-sm">
+<div class="w-16 h-16 bg-primary border-4 border-on-background flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase border-b-4 border-on-background pb-xs">Hard Sync</h3>
+<p class="font-body-md text-body-lg">Instant integration with everything. If it has an API, it's already conquered by CalmFlow AI.</p>
+</div>
+<!-- Card 3: Green/Tertiary -->
+<div class="bg-tertiary-fixed border-4 border-on-background p-md neobrutalist-shadow -rotate-2 hover:rotate-0 transition-transform flex flex-col gap-sm">
+<div class="w-16 h-16 bg-tertiary border-4 border-on-background flex items-center justify-center text-on-tertiary">
+<span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase border-b-4 border-on-background pb-xs">Iron Guard</h3>
+<p class="font-body-md text-body-lg">Enterprise-grade security that treats every byte of your data like a military secret.</p>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="py-xl mb-xl bg-surface-container relative overflow-hidden border-y-4 border-on-background -mx-gutter md:-mx-margin px-gutter md:px-margin">
+<h2 class="font-headline-lg text-headline-lg uppercase text-center mb-xl">The Taming of Chaos</h2>
+<div class="relative max-w-6xl mx-auto flex flex-col md:flex-row gap-xl items-center justify-between pb-lg">
+<!-- Step 1 -->
+<div class="w-full md:w-64 bg-background border-4 border-on-background p-sm neobrutalist-shadow-sm text-center z-10">
+<span class="font-display-xl text-headline-md block mb-xs">01</span>
+<h4 class="font-body-lg font-bold uppercase mb-xs">Connect</h4>
+<p class="font-label-sm">Dump all your fragmented tools into the engine.</p>
+</div>
+<!-- Connector Arrow 1 -->
+<svg class="hidden md:block absolute left-1/4 top-1/2 w-48 h-12 text-on-background" viewbox="0 0 200 50">
+<path d="M5,25 Q100,50 195,25" fill="none" stroke="currentColor" stroke-width="4"></path>
+<path d="M185,15 L195,25 L185,35" fill="none" stroke="currentColor" stroke-width="4"></path>
+</svg>
+<!-- Step 2 -->
+<div class="w-full md:w-64 bg-tertiary-container text-on-tertiary-container border-4 border-on-background p-sm neobrutalist-shadow-sm text-center z-10 translate-y-4 md:translate-y-8">
+<span class="font-display-xl text-headline-md block mb-xs">02</span>
+<h4 class="font-body-lg font-bold uppercase mb-xs">Process</h4>
+<p class="font-label-sm">AI strips away the noise and builds the grid.</p>
+</div>
+<!-- Connector Arrow 2 -->
+<svg class="hidden md:block absolute right-1/4 top-1/2 w-48 h-12 text-on-background rotate-12" viewbox="0 0 200 50">
+<path d="M5,25 Q100,0 195,25" fill="none" stroke="currentColor" stroke-width="4"></path>
+<path d="M185,15 L195,25 L185,35" fill="none" stroke="currentColor" stroke-width="4"></path>
+</svg>
+<!-- Step 3 -->
+<div class="w-full md:w-64 bg-primary-container text-on-primary-container border-4 border-on-background p-sm neobrutalist-shadow-sm text-center z-10">
+<span class="font-display-xl text-headline-md block mb-xs">03</span>
+<h4 class="font-body-lg font-bold uppercase mb-xs">Execute</h4>
+<p class="font-label-sm">Flow through tasks with absolute certainty.</p>
+</div>
+</div>
+<div class="absolute top-0 right-0 w-64 h-64 border-l-4 border-b-4 border-on-background bg-secondary-container -z-10 rotate-12 translate-x-24 -translate-y-12"></div>
+</section>
+<!-- Final CTA Banner -->
+<section class="mb-xl">
+<div class="bg-on-background text-background p-lg md:p-xl flex flex-col md:flex-row items-center justify-between gap-lg border-4 border-on-background neobrutalist-shadow">
+<div class="max-w-2xl">
+<h2 class="font-display-xl text-headline-lg uppercase leading-none mb-md">Enough Noise. <br/> More Flow.</h2>
+<p class="font-body-lg text-body-lg opacity-80 border-l-4 border-primary pl-sm">
+                        Stop clicking, start commanding. Join 50,000+ aggressively organized humans who mastered the flow.
+                    </p>
+</div>
+<div class="flex flex-col gap-sm w-full md:w-auto">
+<a href="../register_screen/code.html" class="bg-tertiary-container text-on-tertiary-container border-4 border-background px-xl py-md font-headline-md uppercase neobrutalist-shadow-sm hover:translate-x-[4px] hover:translate-y-[4px] transition-all inline-block">
+                        Get Started
+                    </a>
+<p class="font-label-sm text-center uppercase tracking-widest opacity-60 italic">Free Forever for Solo Pilots</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface border-t-4 border-on-background py-lg px-margin">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg mb-lg">
+<div class="md:col-span-1">
+<span class="font-display-xl text-headline-md uppercase block mb-sm">CalmFlow AI</span>
+<p class="font-body-md text-on-surface-variant">Built for the organized few. Designed to dismantle chaos.</p>
+</div>
+<div>
+<h5 class="font-body-lg font-bold uppercase mb-sm border-b-2 border-on-background inline-block">Product</h5>
+<ul class="font-body-md flex flex-col gap-xs">
+<li><a class="hover:underline" href="#">Workflows</a></li>
+<li><a class="hover:underline" href="#">Integrations</a></li>
+<li><a class="hover:underline" href="#">API Docs</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-body-lg font-bold uppercase mb-sm border-b-2 border-on-background inline-block">Support</h5>
+<ul class="font-body-md flex flex-col gap-xs">
+<li><a class="hover:underline" href="#">Manifesto</a></li>
+<li><a class="hover:underline" href="#">System Status</a></li>
+<li><a class="hover:underline" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-body-lg font-bold uppercase mb-sm border-b-2 border-on-background inline-block">Social</h5>
+<div class="flex gap-sm">
+<div class="w-10 h-10 border-2 border-on-background flex items-center justify-center hover:bg-primary-container transition-colors cursor-pointer">X</div>
+<div class="w-10 h-10 border-2 border-on-background flex items-center justify-center hover:bg-secondary-container hover:text-white transition-colors cursor-pointer">GH</div>
+<div class="w-10 h-10 border-2 border-on-background flex items-center justify-center hover:bg-tertiary-container transition-colors cursor-pointer">LI</div>
+</div>
+</div>
+</div>
+<div class="pt-md border-t-2 border-on-background flex flex-col md:flex-row justify-between font-label-sm uppercase opacity-60">
+<p>© 2024 CalmFlow AI. All rights surrendered to the flow.</p>
+<div class="flex gap-md">
+<a href="#">Privacy</a>
+<a href="#">Terms</a>
+<a href="#">Cookies</a>
+</div>
+</div>
+</footer>
+</body></html>

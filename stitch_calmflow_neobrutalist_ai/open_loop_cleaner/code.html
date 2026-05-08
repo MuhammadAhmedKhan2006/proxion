@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CalmFlow AI | Open Loop Cleaner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "surface-tint": "#a900a9",
+                    "primary-container": "#ff00ff",
+                    "on-tertiary-container": "#013300",
+                    "primary-fixed-dim": "#ffabf3",
+                    "tertiary-fixed-dim": "#02e600",
+                    "background": "#fff7f9",
+                    "tertiary": "#026e00",
+                    "secondary-fixed": "#e0e0ff",
+                    "on-tertiary-fixed": "#002200",
+                    "secondary": "#0001c0",
+                    "on-primary-fixed": "#380038",
+                    "secondary-container": "#080cff",
+                    "tertiary-fixed": "#77ff61",
+                    "primary-fixed": "#ffd7f5",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#ffabf3",
+                    "primary": "#a900a9",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#810081",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#ffeff8",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#b6baff",
+                    "surface-container-high": "#fae1f2",
+                    "surface-container-highest": "#f4dcec",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#bec2ff",
+                    "inverse-surface": "#3b2c38",
+                    "on-surface-variant": "#564052",
+                    "on-secondary-fixed": "#00006e",
+                    "surface-variant": "#f4dcec",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#015300",
+                    "surface-dim": "#ebd3e4",
+                    "on-surface": "#251723",
+                    "on-background": "#251723",
+                    "surface": "#fff7f9",
+                    "outline-variant": "#dcbed4",
+                    "surface-container": "#ffe7f7",
+                    "on-secondary-fixed-variant": "#0000ef",
+                    "outline": "#897083",
+                    "tertiary-container": "#03a900",
+                    "on-primary-container": "#510051",
+                    "inverse-on-surface": "#ffebf8",
+                    "surface-bright": "#fff7f9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin": "32px",
+                    "xs": "8px",
+                    "sm": "16px",
+                    "md": "32px",
+                    "unit": "4px",
+                    "lg": "64px",
+                    "xl": "128px"
+            },
+            "fontFamily": {
+                    "display-xl": ["Space Grotesk"],
+                    "headline-lg": ["Space Grotesk"],
+                    "body-md": ["Space Mono"],
+                    "label-sm": ["Space Mono"],
+                    "body-lg": ["Space Mono"],
+                    "headline-md": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "display-xl": ["120px", {"lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-lg": ["64px", {"lineHeight": "100%", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "150%", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "100%", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "150%", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "110%", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .neo-shadow {
+            box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-shadow-sm {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-shadow-hover:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-border {
+            border: 4px solid #000000;
+        }
+        .neo-border-sm {
+            border: 2px solid #000000;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-background border-b-4 border-on-background z-50 px-margin py-xs flex justify-between items-center shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+<div class="flex items-center gap-sm">
+<span class="font-display-xl text-headline-md tracking-tighter text-on-background">CalmFlow AI</span>
+</div>
+<div class="hidden md:flex gap-md items-center">
+<nav class="flex gap-sm">
+<a class="text-primary font-bold font-headline-md text-headline-md uppercase hover:translate-x-[2px] hover:translate-y-[2px] transition-all" href="../main_dashboard/code.html">Dashboard</a>
+<a class="text-on-surface-variant font-headline-md text-headline-md uppercase hover:translate-x-[2px] hover:translate-y-[2px] transition-all" href="../ai_priority_engine/code.html">Tasks</a>
+</nav>
+<div class="flex gap-sm">
+<button class="material-symbols-outlined neo-shadow-sm neo-border p-xs bg-surface-container hover:bg-primary-fixed duration-75 active:scale-95">notifications</button>
+<button class="material-symbols-outlined neo-shadow-sm neo-border p-xs bg-surface-container hover:bg-primary-fixed duration-75 active:scale-95">settings</button>
+<img alt="User avatar" class="w-10 h-10 neo-border bg-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEqzoLvOvf_6UXA662lET1BBcy1TFRWT6g56eUVGC3kuCjFxmA0nGRbP_3gVoQFtdB3HvYYYKem5vf7df_Z7C2inA04JXUpEYezxArRuOWCnwIjJ4XnHrcZqi5zTVmhcxOmrCTdkRxCgX3kxj_pc0ihn8tOB_QHRQn_Fk4aiNiLKrlZnhdVgr630BtGkau9wNLxeZbeL5U1af-PB2qW7j1yj_s3BBaZ9irTJcdmtrW2Mw1hp9tbP2Z_aGlMjhzQ7nRlcspuRqB0iQ"/>
+</div>
+</div>
+<button class="md:hidden material-symbols-outlined text-headline-md">menu</button>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-screen w-72 flex-col z-40 bg-surface border-r-4 border-on-background pt-32 shadow-[8px_0px_0px_0px_rgba(0,0,0,1)]">
+<div class="px-sm mb-lg">
+<h2 class="font-display-xl text-headline-md text-on-surface underline decoration-tertiary-container decoration-4">CalmFlow AI</h2>
+<p class="font-body-lg text-body-lg font-bold text-on-surface-variant italic">Aggressively Organized</p>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<div class="bg-tertiary-container text-on-tertiary-container border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex items-center gap-4 p-4 m-2 font-bold font-body-lg text-body-lg cursor-pointer">
+<span class="material-symbols-outlined">grid_view</span>
+<a href="../main_dashboard/code.html">Dashboard</a>
+</div>
+<a href="../ai_priority_engine/code.html" class="flex items-center gap-4 p-4 m-2 text-on-surface-variant hover:bg-surface-variant font-bold font-body-lg text-body-lg transition-transform duration-100 ease-linear hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] cursor-pointer">
+<span class="material-symbols-outlined">checklist</span>
+<span>Tasks</span>
+</a>
+<a href="../weekly_analytics/code.html" class="flex items-center gap-4 p-4 m-2 text-on-surface-variant hover:bg-surface-variant font-bold font-body-lg text-body-lg transition-transform duration-100 ease-linear hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] cursor-pointer">
+<span class="material-symbols-outlined">query_stats</span>
+<span>Analytics</span>
+</a>
+<a href="../ai_daily_briefing/code.html" class="flex items-center gap-4 p-4 m-2 text-on-surface-variant hover:bg-surface-variant font-bold font-body-lg text-body-lg transition-transform duration-100 ease-linear hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] cursor-pointer">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span>AI Assistant</span>
+</a>
+</nav>
+<div class="p-sm border-t-4 border-on-background">
+<button class="w-full bg-primary text-on-primary font-bold py-sm px-md neo-border neo-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">
+                New Workflow
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-72 pt-32 px-margin pb-xl min-h-screen">
+<!-- Quick Capture Bar -->
+<section class="max-w-4xl mx-auto mb-lg">
+<div class="flex gap-unit neo-border bg-white p-xs neo-shadow items-center focus-within:bg-tertiary-fixed transition-all duration-200">
+<span class="material-symbols-outlined pl-sm text-on-surface">psychology</span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 font-display-xl text-headline-md placeholder:text-outline py-sm px-md uppercase" placeholder="DUMP A THOUGHT HERE..." type="text"/>
+<button class="bg-primary text-on-primary font-bold px-lg py-sm neo-border neo-shadow-sm active:translate-y-1 active:translate-x-1 active:shadow-none transition-all uppercase">Capture</button>
+</div>
+<div class="mt-xs flex gap-sm items-center">
+<span class="font-label-sm text-label-sm uppercase bg-on-background text-background px-xs">AI Suggestion:</span>
+<span class="font-body-md text-body-md italic text-on-surface-variant italic">"This sounds like a high-priority work task for the Q4 roadmap."</span>
+</div>
+</section>
+<!-- Floating Thoughts Masonry Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Thought Card 1 -->
+<div class="neo-border bg-primary-container p-md neo-shadow rotate-1 neo-shadow-hover transition-transform duration-100">
+<div class="flex justify-between items-start mb-sm">
+<span class="neo-border-sm bg-on-background text-background text-label-sm font-label-sm px-xs uppercase">Unsorted</span>
+<span class="material-symbols-outlined">close</span>
+</div>
+<p class="font-display-xl text-headline-md mb-md">"Renew the gym membership before Tuesday's late fee kicks in."</p>
+<div class="flex flex-wrap gap-xs">
+<span class="neo-border-sm bg-white text-on-surface px-xs py-1 text-label-sm font-label-sm">#Health</span>
+<span class="neo-border-sm bg-white text-on-surface px-xs py-1 text-label-sm font-label-sm">#Admin</span>
+</div>
+</div>
+<!-- Thought Card 2 -->
+<div class="neo-border bg-tertiary-container p-md neo-shadow -rotate-2 neo-shadow-hover transition-transform duration-100">
+<div class="flex justify-between items-start mb-sm">
+<span class="neo-border-sm bg-on-background text-background text-label-sm font-label-sm px-xs uppercase">Work</span>
+<span class="material-symbols-outlined">close</span>
+</div>
+<p class="font-display-xl text-headline-md mb-md">"The presentation needs more aggressive branding. Add more neon."</p>
+<div class="flex flex-wrap gap-xs">
+<span class="neo-border-sm bg-white text-on-surface px-xs py-1 text-label-sm font-label-sm">#Design</span>
+<span class="neo-border-sm bg-white text-on-surface px-xs py-1 text-label-sm font-label-sm">#CalmFlow</span>
+</div>
+</div>
+<!-- Thought Card 3 -->
+<div class="neo-border bg-secondary-fixed p-md neo-shadow rotate-2 neo-shadow-hover transition-transform duration-100">
+<div class="flex justify-between items-start mb-sm">
+<span class="neo-border-sm bg-on-background text-background text-label-sm font-label-sm px-xs uppercase">Idea</span>
+<span class="material-symbols-outlined">close</span>
+</div>
+<p class="font-display-xl text-headline-md mb-md">"AI that cleans up my open loops based on voice tone."</p>
+<div class="flex flex-wrap gap-xs">
+<span class="neo-border-sm bg-white text-on-surface px-xs py-1 text-label-sm font-label-sm">#R&amp;D</span>
+<span class="neo-border-sm bg-white text-on-surface px-xs py-1 text-label-sm font-label-sm">#AI</span>
+</div>
+</div>
+<!-- Thought Card 4 -->
+<div class="neo-border bg-primary-fixed-dim p-md neo-shadow -rotate-1 neo-shadow-hover transition-transform duration-100">
+<div class="flex justify-between items-start mb-sm">
+<span class="neo-border-sm bg-on-background text-background text-label-sm font-label-sm px-xs uppercase">Urgent</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+</div>
+<p class="font-display-xl text-headline-md mb-md">"Call mom. Seriously, she's called twice already today."</p>
+<div class="flex flex-wrap gap-xs">
+<span class="neo-border-sm bg-white text-on-surface px-xs py-1 text-label-sm font-label-sm">#Personal</span>
+</div>
+</div>
+<!-- Thought Card 5 (Visual Decor) -->
+<div class="relative neo-border bg-surface-container-highest p-md neo-shadow rotate-1 min-h-[200px] flex items-center justify-center">
+<img class="absolute inset-0 w-full h-full object-contain p-md opacity-20 pointer-events-none" data-alt="A hand-drawn black ink doodle of a messy tangled knot that gradually unfurls into a straight, clean geometric line, set against a vibrant neon pink background in a neo-brutalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfl9-SC7tEQL2w4e5iD_XhFzCwkR2VfFinY-sEezLORLvmxN0yM2s8hs4uIFZkiEKRltaFNEy9qJTeHmzILJKK6g5O-8-gpgxd7lqsBrdVNW1hnHQtjsESHA8QCoNhcY_uCqKy1scaBQUQlYi2jc36i6DCAnTAVheFO9BKcqtlR8FwlU2XJUSEzRO5wR6uGzyNa-kgD0i3VXqcBQEZgNc3h51h3PBB0OMJZgBcXAattALlycCC6gl7RI5My0Hg59oU6ytITbmlpSw"/>
+<div class="text-center z-10">
+<p class="font-headline-md text-headline-md uppercase italic underline decoration-4">More loops to close?</p>
+</div>
+</div>
+<!-- Thought Card 6 -->
+<div class="neo-border bg-tertiary-fixed-dim p-md neo-shadow -rotate-1 neo-shadow-hover transition-transform duration-100">
+<div class="flex justify-between items-start mb-sm">
+<span class="neo-border-sm bg-on-background text-background text-label-sm font-label-sm px-xs uppercase">Financial</span>
+<span class="material-symbols-outlined">close</span>
+</div>
+<p class="font-display-xl text-headline-md mb-md">"Review the Q3 server costs. Why is the cloud so expensive?"</p>
+<div class="flex flex-wrap gap-xs">
+<span class="neo-border-sm bg-white text-on-surface px-xs py-1 text-label-sm font-label-sm">#Ops</span>
+<span class="neo-border-sm bg-white text-on-surface px-xs py-1 text-label-sm font-label-sm">#Budget</span>
+</div>
+</div>
+</section>
+<!-- Drag-to-Schedule Zone -->
+<section class="mt-xl">
+<div class="neo-border border-dashed border-4 border-on-background p-lg bg-surface-container-low text-center relative overflow-hidden">
+<div class="absolute top-2 left-2 neo-border bg-on-background text-background px-sm font-label-sm text-label-sm uppercase">Planning Zone</div>
+<div class="py-md">
+<span class="material-symbols-outlined text-display-xl mb-sm" style="font-size: 64px;">calendar_today</span>
+<h3 class="font-display-xl text-headline-lg uppercase mb-xs">Drop to Schedule</h3>
+<p class="font-body-lg text-body-lg max-w-lg mx-auto text-on-surface-variant">Drag any floating thought here to let CalmFlow AI optimize your calendar and clear the mental load.</p>
+</div>
+<div class="mt-md flex justify-center gap-md">
+<div class="neo-border bg-white px-md py-sm neo-shadow-sm font-bold uppercase italic">Today</div>
+<div class="neo-border bg-white px-md py-sm neo-shadow-sm font-bold uppercase italic">Tomorrow</div>
+<div class="neo-border bg-white px-md py-sm neo-shadow-sm font-bold uppercase italic">Next Week</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-background border-t-4 border-on-background flex justify-around p-sm z-50">
+<a href="../main_dashboard/code.html" class="flex flex-col items-center gap-xs text-primary font-bold"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span><span class="font-label-sm text-label-sm uppercase">Home</span></a>
+<a href="../ai_priority_engine/code.html" class="flex flex-col items-center gap-xs text-on-surface-variant"><span class="material-symbols-outlined">checklist</span><span class="font-label-sm text-label-sm uppercase">Tasks</span></a>
+<a href="../open_loop_cleaner/code.html" class="flex flex-col items-center gap-xs text-on-surface-variant"><span class="material-symbols-outlined">add_circle</span><span class="font-label-sm text-label-sm uppercase">Capture</span></a>
+<a href="../ai_daily_briefing/code.html" class="flex flex-col items-center gap-xs text-on-surface-variant"><span class="material-symbols-outlined">auto_awesome</span><span class="font-label-sm text-label-sm uppercase">AI</span></a>
+</nav>
+<!-- Contextual FAB (Only on Home/Dashboard) -->
+<button class="fixed bottom-margin right-margin bg-primary-container text-on-primary-container neo-border neo-shadow p-md flex items-center justify-center transition-all active:scale-95 z-50 md:hidden">
+<span class="material-symbols-outlined" style="font-size: 32px;">add</span>
+</button>
+</body></html>

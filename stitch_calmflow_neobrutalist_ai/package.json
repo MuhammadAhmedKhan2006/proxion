@@ -1,0 +1,14 @@
+{
+  "name": "calmflow-ai",
+  "version": "1.0.0",
+  "description": "CalmFlow AI - Aggressively Organized Neobrutalist UI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "keywords": ["neobrutalist", "ai", "productivity"],
+  "license": "MIT"
+}

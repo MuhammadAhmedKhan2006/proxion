@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CalmFlow AI | Aggressively Organized Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&amp;family=Space+Mono:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#02e600",
+                        "surface-dim": "#ebd3e4",
+                        "primary-fixed-dim": "#ffabf3",
+                        "surface-container-highest": "#f4dcec",
+                        "secondary-fixed": "#e0e0ff",
+                        "background": "#fff7f9",
+                        "on-surface-variant": "#564052",
+                        "on-primary-container": "#510051",
+                        "tertiary-fixed": "#77ff61",
+                        "on-primary-fixed-variant": "#810081",
+                        "outline": "#897083",
+                        "on-tertiary-fixed": "#002200",
+                        "on-background": "#251723",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#251723",
+                        "on-tertiary-container": "#013300",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#380038",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#080cff",
+                        "surface-container-high": "#fae1f2",
+                        "surface-bright": "#fff7f9",
+                        "inverse-primary": "#ffabf3",
+                        "surface-variant": "#f4dcec",
+                        "outline-variant": "#dcbed4",
+                        "primary": "#a900a9",
+                        "secondary": "#0001c0",
+                        "inverse-on-surface": "#ffebf8",
+                        "on-secondary-fixed-variant": "#0000ef",
+                        "on-secondary-container": "#b6baff",
+                        "secondary-fixed-dim": "#bec2ff",
+                        "primary-fixed": "#ffd7f5",
+                        "inverse-surface": "#3b2c38",
+                        "on-secondary-fixed": "#00006e",
+                        "surface-tint": "#a900a9",
+                        "surface-container": "#ffe7f7",
+                        "surface-container-low": "#ffeff8",
+                        "primary-container": "#ff00ff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#015300",
+                        "on-error": "#ffffff",
+                        "surface": "#fff7f9",
+                        "tertiary-container": "#03a900",
+                        "tertiary": "#026e00",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "16px",
+                        "md": "32px",
+                        "xs": "8px",
+                        "margin": "32px",
+                        "lg": "64px",
+                        "gutter": "24px",
+                        "xl": "128px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Space Mono"],
+                        "body-lg": ["Space Mono"],
+                        "display-xl": ["Space Grotesk"],
+                        "label-sm": ["Space Mono"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "150%", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "150%", "fontWeight": "400"}],
+                        "display-xl": ["120px", {"lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "100%", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "110%", "fontWeight": "700"}],
+                        "headline-lg": ["64px", {"lineHeight": "100%", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fff7f9;
+        }
+        /* Neobrutalist custom utilities */
+        .brutalist-card {
+            border: 4px solid #251723;
+            box-shadow: 8px 8px 0px 0px #251723;
+            transition: all 0.1s ease;
+        }
+        .brutalist-card:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0px 0px #251723;
+        }
+        .brutalist-button {
+            border: 4px solid #251723;
+            box-shadow: 8px 8px 0px 0px #251723;
+            transition: all 0.1s ease;
+        }
+        .brutalist-button:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px #251723;
+        }
+        .stagger-1 { transform: rotate(-1deg); }
+        .stagger-2 { transform: rotate(1.5deg); }
+        .stagger-3 { transform: rotate(-0.5deg); }
+    </style>
+</head>
+<body class="font-body-md text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Anchor -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-margin py-xs bg-background border-b-4 border-on-background shadow-[0px_8px_0px_0px_rgba(0,0,0,1)]">
+<div class="flex items-center gap-md">
+<span class="font-headline-lg text-headline-lg text-primary uppercase tracking-tighter">CalmFlow AI</span>
+<nav class="hidden md:flex gap-sm">
+<a class="text-primary font-bold border-b-4 border-primary px-xs hover:bg-primary-container transition-all duration-100" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-medium px-xs hover:bg-primary-container transition-all duration-100" href="#">AI Agents</a>
+<a class="text-on-surface-variant font-medium px-xs hover:bg-primary-container transition-all duration-100" href="#">Workflows</a>
+</nav>
+</div>
+<div class="flex items-center gap-sm">
+<div class="relative hidden sm:block">
+<input class="bg-surface border-4 border-on-background px-sm py-xs focus:bg-tertiary-fixed-dim outline-none w-64 font-label-sm uppercase" placeholder="CRUSH TASKS..." type="text"/>
+</div>
+<button class="material-symbols-outlined p-xs hover:bg-primary-container border-2 border-transparent hover:border-on-background transition-all" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined p-xs hover:bg-primary-container border-2 border-transparent hover:border-on-background transition-all" data-icon="settings">settings</button>
+<div class="w-10 h-10 border-4 border-on-background bg-secondary overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A gritty, high-contrast close-up portrait of a professional in a modern urban setting. The lighting is dramatic and directional, casting strong shadows that highlight the subject's focused expression. The style is raw and honest, avoiding smooth skin textures for a grounded, realistic look that complements a neobrutalist UI design with bold blacks and stark whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVRr-0RsZaKYtK8UX1EiZOfh8tf049FTzqSz20zP13e9ljL-xoHHUEajDzVw-mEvOwnN9FjgB8_6IkF4UI_mmIxuNl-BTC24l1XriG2mkKErFp3GSj4Sye5S4BGrAdDlhQMe6n3KklnOTmOEWafKnn0hRg_ZfOFLRr0Jp2UljCfhG2GlWEpp9NKB-DS6LfWBl_5LXC2WDdWEOZeyFvRYbQ4PmrfM3fvAOgwpkT74gOsOxZe6ZCPiUcJicLMilMqPqwPhOIVoqTwXw"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col gap-md p-sm z-40 bg-surface border-r-4 border-on-background w-64 pt-[100px] hidden lg:flex">
+<div class="mb-md">
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase">Main Menu</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Aggressively Organized</p>
+</div>
+<nav class="flex flex-col gap-xs">
+<a class="bg-tertiary-container text-on-tertiary-container border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] translate-x-[2px] translate-y-[2px] flex items-center gap-sm px-sm py-xs font-label-sm" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span> Dashboard
+                </a>
+<a class="text-on-surface flex items-center gap-sm px-sm py-xs border-2 border-transparent hover:bg-secondary-fixed-dim hover:border-on-background hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-label-sm" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span> AI Agents
+                </a>
+<a class="text-on-surface flex items-center gap-sm px-sm py-xs border-2 border-transparent hover:bg-secondary-fixed-dim hover:border-on-background hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-label-sm" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span> Workflows
+                </a>
+<a class="text-on-surface flex items-center gap-sm px-sm py-xs border-2 border-transparent hover:bg-secondary-fixed-dim hover:border-on-background hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-label-sm" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span> Analytics
+                </a>
+<a class="text-on-surface flex items-center gap-sm px-sm py-xs border-2 border-transparent hover:bg-secondary-fixed-dim hover:border-on-background hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-label-sm" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span> Archive
+                </a>
+</nav>
+<button class="mt-auto brutalist-button bg-primary text-on-primary py-sm px-md font-bold uppercase flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span> New Workflow
+            </button>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-64 p-margin">
+<div class="max-w-7xl mx-auto space-y-md">
+<!-- Quick Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="brutalist-card bg-tertiary-fixed p-sm stagger-1">
+<p class="font-label-sm text-on-tertiary-fixed uppercase">Active Agents</p>
+<h3 class="font-headline-lg text-headline-lg text-on-background">12</h3>
+<div class="h-1 bg-on-background w-full mt-xs"></div>
+</div>
+<div class="brutalist-card bg-primary-fixed p-sm stagger-3">
+<p class="font-label-sm text-on-primary-fixed uppercase">Cognitive Load</p>
+<h3 class="font-headline-lg text-headline-lg text-on-background">42%</h3>
+<div class="h-1 bg-on-background w-full mt-xs"></div>
+</div>
+<div class="brutalist-card bg-secondary-fixed p-sm stagger-2">
+<p class="font-label-sm text-on-secondary-fixed uppercase">Tasks Done</p>
+<h3 class="font-headline-lg text-headline-lg text-on-background">89</h3>
+<div class="h-1 bg-on-background w-full mt-xs"></div>
+</div>
+<div class="brutalist-card bg-surface-container-highest p-sm">
+<p class="font-label-sm text-on-surface-variant uppercase">Flow Time</p>
+<h3 class="font-headline-lg text-headline-lg text-on-background">4h</h3>
+<div class="h-1 bg-on-background w-full mt-xs"></div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Daily Briefing Card -->
+<section class="md:col-span-8 brutalist-card bg-surface-container-low p-md relative overflow-hidden">
+<div class="absolute -top-4 -right-4 rotate-12 bg-tertiary-fixed-dim text-on-tertiary-fixed border-4 border-on-background px-md py-xs font-bold uppercase z-10">
+                            Priority: High
+                        </div>
+<div class="mb-md">
+<h2 class="font-headline-md text-headline-md uppercase mb-xs">Daily Briefing Summary</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant italic">"Your workflows are reaching critical density. Focus on the Email-to-CRM automation today."</p>
+</div>
+<div class="space-y-sm">
+<div class="flex items-center gap-sm border-b-2 border-on-background pb-sm">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+<p class="font-body-md">AI identified 3 redundant nodes in your "Client Outreach" workflow.</p>
+</div>
+<div class="flex items-center gap-sm border-b-2 border-on-background pb-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="warning">warning</span>
+<p class="font-body-md">Cognitive load peak predicted for 2:00 PM. Schedule deep work now.</p>
+</div>
+</div>
+<svg class="absolute bottom-4 right-4 w-24 h-24 text-primary opacity-20" fill="none" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 50C10 50 25 20 50 20C75 20 90 50 90 50C90 50 75 80 50 80C25 80 10 50 10 50Z" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>
+<circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="4"></circle>
+</svg>
+</section>
+<!-- Focus Timer Widget -->
+<section class="md:col-span-4 brutalist-card bg-on-background text-background p-md flex flex-col justify-between items-center text-center stagger-1">
+<p class="font-label-sm uppercase tracking-widest mb-sm">Current Focus Sprint</p>
+<div class="font-display-xl text-headline-lg leading-none mb-md">24:59</div>
+<div class="w-full space-y-sm">
+<button class="w-full brutalist-button bg-tertiary-fixed text-on-tertiary-fixed font-bold py-xs uppercase">Pause</button>
+<button class="w-full border-4 border-background py-xs font-bold uppercase hover:bg-background hover:text-on-background transition-colors">Reset</button>
+</div>
+</section>
+<!-- Priority Task Card -->
+<section class="md:col-span-5 brutalist-card bg-background p-md relative stagger-2">
+<div class="border-b-4 border-on-background mb-md pb-xs">
+<h2 class="font-headline-md text-headline-md uppercase">Next Up</h2>
+</div>
+<ul class="space-y-md">
+<li class="flex items-start gap-sm">
+<div class="w-8 h-8 border-4 border-on-background bg-tertiary-fixed shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed" data-icon="close">close</span>
+</div>
+<div>
+<p class="font-bold uppercase">Finalize Q3 Strategy AI</p>
+<p class="font-label-sm text-on-surface-variant">Due in 2 hours • High Impact</p>
+</div>
+</li>
+<li class="flex items-start gap-sm">
+<div class="w-8 h-8 border-4 border-on-background bg-surface-variant shrink-0"></div>
+<div>
+<p class="font-bold uppercase">Audit Zapier Webhooks</p>
+<p class="font-label-sm text-on-surface-variant">Maintenance • Medium Impact</p>
+</div>
+</li>
+</ul>
+<!-- Hand-drawn SVG doodle arrow -->
+<svg class="absolute -bottom-10 -left-10 w-20 h-20 text-secondary pointer-events-none" fill="none" viewbox="0 0 100 100">
+<path d="M80 20C80 20 60 80 20 80M20 80L40 90M20 80L15 60" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+</svg>
+</section>
+<!-- Cognitive Load Meter -->
+<section class="md:col-span-7 brutalist-card bg-surface-container-high p-md">
+<h2 class="font-headline-md text-headline-md uppercase mb-md">Cognitive Load Meter</h2>
+<div class="relative h-24 bg-background border-4 border-on-background w-full overflow-hidden flex items-end">
+<div class="h-[30%] w-[10%] bg-tertiary-fixed border-r-4 border-on-background"></div>
+<div class="h-[50%] w-[10%] bg-tertiary-fixed border-r-4 border-on-background"></div>
+<div class="h-[40%] w-[10%] bg-tertiary-fixed border-r-4 border-on-background"></div>
+<div class="h-[70%] w-[10%] bg-primary-container border-r-4 border-on-background"></div>
+<div class="h-[85%] w-[10%] bg-primary-container border-r-4 border-on-background"></div>
+<div class="h-[60%] w-[10%] bg-tertiary-fixed border-r-4 border-on-background"></div>
+<div class="h-[40%] w-[10%] bg-tertiary-fixed border-r-4 border-on-background"></div>
+<div class="h-[95%] w-[10%] bg-error border-r-4 border-on-background"></div>
+<div class="h-[45%] w-[10%] bg-tertiary-fixed border-r-4 border-on-background"></div>
+<div class="h-[20%] w-[10%] bg-tertiary-fixed"></div>
+<!-- Jagged Indicator -->
+<div class="absolute top-0 right-[25%] h-full w-1 bg-on-background"></div>
+<div class="absolute top-4 right-[26%] bg-on-background text-background font-bold text-[10px] px-xs py-1 uppercase">Warning Zone</div>
+</div>
+<div class="mt-sm flex justify-between font-label-sm uppercase">
+<span>Brain Cold</span>
+<span>Optimal Flow</span>
+<span>Total Burnout</span>
+</div>
+</section>
+<!-- Sparkline Chart Section -->
+<section class="md:col-span-12 brutalist-card bg-white p-md">
+<div class="flex justify-between items-center mb-lg">
+<h2 class="font-headline-md text-headline-md uppercase">Output Efficiency (7D)</h2>
+<div class="flex gap-xs">
+<span class="px-sm py-xs border-2 border-on-background bg-tertiary-fixed font-bold text-[12px] uppercase">Manual</span>
+<span class="px-sm py-xs border-2 border-on-background bg-primary-container font-bold text-[12px] uppercase">AI-Assisted</span>
+</div>
+</div>
+<div class="h-64 w-full relative">
+<!-- Rough Marker Stroke Chart (SVG) -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 200">
+<path d="M0,180 L100,150 L200,170 L300,120 L400,140 L500,40 L600,60 L700,20 L800,50 L900,10 L1000,30" fill="none" stroke="#a900a9" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"></path>
+<path d="M0,195 L100,190 L200,185 L300,180 L400,170 L500,175 L600,165 L700,170 L800,160 L900,165 L1000,155" fill="none" stroke="#0001c0" stroke-dasharray="10 5" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+<!-- Grid Overlay -->
+<div class="absolute inset-0 grid grid-cols-10 grid-rows-4 pointer-events-none opacity-10">
+<div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-b border-on-background"></div>
+<div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-b border-on-background"></div>
+<div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-r border-b border-on-background"></div><div class="border-b border-on-background"></div>
+<div class="border-r border-on-background"></div><div class="border-r border-on-background"></div><div class="border-r border-on-background"></div><div class="border-r border-on-background"></div><div class="border-r border-on-background"></div><div class="border-r border-on-background"></div><div class="border-r border-on-background"></div><div class="border-r border-on-background"></div><div class="border-r border-on-background"></div><div></div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer Shell -->
+<footer class="w-full py-lg px-margin flex flex-col md:flex-row justify-between items-center gap-md bg-on-background border-t-4 border-on-background">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="font-headline-md text-headline-md text-primary-fixed uppercase tracking-tighter">CalmFlow AI</span>
+<p class="font-body-md text-surface-variant uppercase">© 2024 CalmFlow AI. Brutally Productive.</p>
+</div>
+<div class="flex gap-md">
+<a class="text-surface-variant font-body-md hover:text-primary-fixed-dim transition-colors uppercase" href="#">Privacy</a>
+<a class="text-surface-variant font-body-md hover:text-primary-fixed-dim transition-colors uppercase" href="#">Terms</a>
+<a class="text-surface-variant font-body-md hover:text-primary-fixed-dim transition-colors uppercase" href="#">API Docs</a>
+</div>
+<div class="flex gap-sm">
+<button class="w-10 h-10 brutalist-button bg-secondary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="rss_feed">rss_feed</span>
+</button>
+<button class="w-10 h-10 brutalist-button bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</button>
+</div>
+</footer>
+<!-- FAB for quick action -->
+<button class="fixed bottom-margin right-margin w-20 h-20 brutalist-button bg-tertiary-fixed-dim text-on-tertiary-fixed rounded-full flex items-center justify-center z-50">
+<span class="material-symbols-outlined !text-[40px]" data-icon="bolt">bolt</span>
+</button>
+</body></html>

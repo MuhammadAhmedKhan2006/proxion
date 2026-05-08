@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&amp;family=Space+Mono:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "surface-tint": "#a900a9",
+                    "primary-container": "#ff00ff",
+                    "on-tertiary-container": "#013300",
+                    "primary-fixed-dim": "#ffabf3",
+                    "tertiary-fixed-dim": "#02e600",
+                    "background": "#fff7f9",
+                    "tertiary": "#026e00",
+                    "secondary-fixed": "#e0e0ff",
+                    "on-tertiary-fixed": "#002200",
+                    "secondary": "#0001c0",
+                    "on-primary-fixed": "#380038",
+                    "secondary-container": "#080cff",
+                    "tertiary-fixed": "#77ff61",
+                    "primary-fixed": "#ffd7f5",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#ffabf3",
+                    "primary": "#a900a9",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#810081",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#ffeff8",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#b6baff",
+                    "surface-container-high": "#fae1f2",
+                    "surface-container-highest": "#f4dcec",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#bec2ff",
+                    "inverse-surface": "#3b2c38",
+                    "on-surface-variant": "#564052",
+                    "on-secondary-fixed": "#00006e",
+                    "surface-variant": "#f4dcec",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#015300",
+                    "surface-dim": "#ebd3e4",
+                    "on-surface": "#251723",
+                    "on-background": "#251723",
+                    "surface": "#fff7f9",
+                    "outline-variant": "#dcbed4",
+                    "surface-container": "#ffe7f7",
+                    "on-secondary-fixed-variant": "#0000ef",
+                    "outline": "#897083",
+                    "tertiary-container": "#03a900",
+                    "on-primary-container": "#510051",
+                    "inverse-on-surface": "#ffebf8",
+                    "surface-bright": "#fff7f9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin": "32px",
+                    "xs": "8px",
+                    "sm": "16px",
+                    "md": "32px",
+                    "unit": "4px",
+                    "lg": "64px",
+                    "xl": "128px"
+            },
+            "fontFamily": {
+                    "display-xl": ["Space Grotesk"],
+                    "headline-lg": ["Space Grotesk"],
+                    "body-md": ["Space Mono"],
+                    "label-sm": ["Space Mono"],
+                    "body-lg": ["Space Mono"],
+                    "headline-md": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "display-xl": ["120px", {"lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-lg": ["64px", {"lineHeight": "100%", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "150%", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "100%", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "150%", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "110%", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+            vertical-align: middle;
+        }
+        .neobrutalist-border {
+            border: 4px solid #251723;
+        }
+        .hard-shadow-8 {
+            box-shadow: 8px 8px 0px 0px #000000;
+        }
+        .hard-shadow-4 {
+            box-shadow: 4px 4px 0px 0px #000000;
+        }
+        .stagger-offset {
+            transform: translate(8px, 8px);
+        }
+    </style>
+</head>
+<body class="bg-secondary-container min-h-screen flex flex-col font-body-md text-on-background overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Suppression: Not shown for 404 per UI Rules -->
+<main class="flex-grow flex flex-col items-center justify-center p-margin relative overflow-hidden">
+<!-- Chaotic Background Elements -->
+<div class="absolute top-10 left-10 -rotate-12 opacity-30 select-none hidden md:block">
+<span class="material-symbols-outlined text-display-xl text-on-secondary-container">error</span>
+</div>
+<div class="absolute bottom-20 right-10 rotate-45 opacity-30 select-none hidden md:block">
+<span class="material-symbols-outlined text-display-xl text-on-secondary-container">question_mark</span>
+</div>
+<!-- 404 Hero Section -->
+<div class="z-10 flex flex-col items-center text-center space-y-md w-full max-w-4xl">
+<div class="relative w-full max-w-md aspect-square bg-background neobrutalist-border hard-shadow-8 p-md mb-md rotate-1">
+<!-- Large Chaotic Doodle Image -->
+<img alt="Confused Face Doodle" class="w-full h-full object-contain filter invert-0" data-alt="A large, aggressively drawn neobrutalist doodle of a confused human face in the center of the frame. The face features chaotic, jittery line work with wide eyes, asymmetrical pupils, and a squiggly mouth indicating total bewilderment. The style is raw and hand-drawn with thick black ink strokes against a clean off-white background, capturing a frantic yet organized energy consistent with high-contrast minimalist UI design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzQOyDCOs1antr1eIZwRu8uD6ejwEmA1Ml5RlMumcHdeSJHpBBO0lNT2jL26jIEvzja86AyWb70Q_2yiGeSqOMEuPJtGtUcqb4l7q16lr9u9pXzUUb6qQLi_EezlMXh0yg6deC6mqp_z1Vit-Ljo-dl1ZKwdAQTAzLM5U9r1uBX7K1IJtsBUyxKGAMMO5RxVGjewE3kUYxzUx4Mw0pZDic--siNipIl14K3cLcfX8knKMrgGe9aMpM6o4f4C9LsN_2kaiSFTV3Lvw"/>
+<!-- Floating Labels -->
+<div class="absolute -top-6 -right-6 bg-primary neobrutalist-border p-xs -rotate-6 hard-shadow-4">
+<span class="text-on-primary font-headline-md text-headline-md px-sm">404</span>
+</div>
+</div>
+<div class="space-y-sm bg-surface-bright neobrutalist-border p-md hard-shadow-8 -rotate-1 max-w-2xl">
+<h1 class="font-display-xl text-[64px] md:text-display-xl uppercase tracking-tighter leading-none mb-sm">
+                    LOST IN FLOW
+                </h1>
+<p class="font-body-lg text-body-lg border-t-4 border-on-background pt-sm max-w-prose">
+                    The AI couldn't find this workflow. It probably doesn't exist, or it's hiding in a different dimension of efficiency.
+                </p>
+</div>
+<!-- Massive Blocky Return Button -->
+<div class="pt-lg w-full flex justify-center">
+<a class="group relative inline-block" href="../main_dashboard/code.html">
+<!-- Interaction Layer -->
+<div class="bg-primary-container neobrutalist-border px-xl py-md hard-shadow-8 transition-all duration-75 group-active:translate-x-1 group-active:translate-y-1 group-active:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex items-center gap-md">
+<span class="material-symbols-outlined font-bold" style="font-variation-settings: 'wght' 700;">arrow_back</span>
+<span class="font-headline-md text-headline-md uppercase font-bold text-on-primary-container">RETURN</span>
+</div>
+</a>
+</div>
+<!-- Secondary CTA Links -->
+<div class="flex flex-wrap justify-center gap-sm mt-md">
+<a class="bg-tertiary-fixed neobrutalist-border px-sm py-xs font-label-sm text-on-tertiary-fixed hover:translate-x-1 hover:translate-y-1 transition-transform" href="../main_dashboard/code.html">
+                    SEARCH DASHBOARD
+                </a>
+<a class="bg-secondary-fixed neobrutalist-border px-sm py-xs font-label-sm text-on-secondary-fixed hover:translate-x-1 hover:translate-y-1 transition-transform" href="../ai_daily_briefing/code.html">
+                    CONTACT ASSISTANT
+                </a>
+</div>
+</div>
+<!-- Random Decorative SVG Doodle Squiggles (Absolute) -->
+<svg class="absolute top-1/4 right-[10%] w-32 h-32 text-on-secondary-container opacity-20 pointer-events-none" viewbox="0 0 100 100">
+<path d="M10,50 Q25,10 40,50 T70,50 T100,50" fill="none" stroke="currentColor" stroke-width="4"></path>
+</svg>
+<svg class="absolute bottom-1/4 left-[5%] w-48 h-12 text-primary opacity-20 pointer-events-none" viewbox="0 0 200 40">
+<path d="M0,20 C50,0 150,40 200,20" fill="none" stroke="currentColor" stroke-dasharray="10 5" stroke-width="4"></path>
+</svg>
+</main>
+<!-- Footer Identity Only -->
+<footer class="w-full p-margin flex justify-between items-end border-t-4 border-on-background bg-background z-20">
+<div class="flex flex-col">
+<span class="font-display-xl text-headline-md tracking-tighter uppercase font-bold text-on-background">CalmFlow AI</span>
+<span class="font-label-sm text-on-surface-variant opacity-60">AGGRESSIVELY ORGANIZED © 2024</span>
+</div>
+<div class="flex gap-sm">
+<div class="w-xs h-xs bg-primary neobrutalist-border"></div>
+<div class="w-xs h-xs bg-secondary neobrutalist-border"></div>
+<div class="w-xs h-xs bg-tertiary-container neobrutalist-border"></div>
+</div>
+</footer>
+</body></html>

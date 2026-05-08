@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CalmFlow AI - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;family=Space+Mono:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "surface-tint": "#a900a9",
+                        "primary-container": "#ff00ff",
+                        "on-tertiary-container": "#013300",
+                        "primary-fixed-dim": "#ffabf3",
+                        "tertiary-fixed-dim": "#02e600",
+                        "background": "#fff7f9",
+                        "tertiary": "#026e00",
+                        "secondary-fixed": "#e0e0ff",
+                        "on-tertiary-fixed": "#002200",
+                        "secondary": "#0001c0",
+                        "on-primary-fixed": "#380038",
+                        "secondary-container": "#080cff",
+                        "tertiary-fixed": "#77ff61",
+                        "primary-fixed": "#ffd7f5",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#ffabf3",
+                        "primary": "#a900a9",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#810081",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#ffeff8",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#b6baff",
+                        "surface-container-high": "#fae1f2",
+                        "surface-container-highest": "#f4dcec",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#bec2ff",
+                        "inverse-surface": "#3b2c38",
+                        "on-surface-variant": "#564052",
+                        "on-secondary-fixed": "#00006e",
+                        "surface-variant": "#f4dcec",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#015300",
+                        "surface-dim": "#ebd3e4",
+                        "on-surface": "#251723",
+                        "on-background": "#251723",
+                        "surface": "#fff7f9",
+                        "outline-variant": "#dcbed4",
+                        "surface-container": "#ffe7f7",
+                        "on-secondary-fixed-variant": "#0000ef",
+                        "outline": "#897083",
+                        "tertiary-container": "#03a900",
+                        "on-primary-container": "#510051",
+                        "inverse-on-surface": "#ffebf8",
+                        "surface-bright": "#fff7f9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin": "32px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "md": "32px",
+                        "unit": "4px",
+                        "lg": "64px",
+                        "xl": "128px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"],
+                        "body-md": ["Space Mono"],
+                        "label-sm": ["Space Mono"],
+                        "body-lg": ["Space Mono"],
+                        "headline-md": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["120px", {"lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "headline-lg": ["64px", {"lineHeight": "100%", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "150%", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "100%", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "150%", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "110%", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+            vertical-align: middle;
+        }
+        .neobrutal-shadow {
+            box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+        }
+        .neobrutal-shadow-sm {
+            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+        }
+        .neobrutal-hover:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+        }
+        .neobrutal-hover:active {
+            transform: translate(6px, 6px);
+            box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopAppBar suppression for transactional screens as per Mandate -->
+<main class="flex-grow flex items-center justify-center p-margin">
+<div class="w-full max-w-md relative">
+<!-- Decorative Background Element -->
+<div class="absolute -top-12 -left-12 w-32 h-32 bg-primary-container border-4 border-on-background neobrutal-shadow -rotate-6 hidden md:block"></div>
+<!-- Auth Card -->
+<div class="bg-tertiary-container border-4 border-on-background neobrutal-shadow p-md relative z-10">
+<header class="mb-md">
+<h1 class="font-display-xl text-headline-lg tracking-tighter uppercase mb-xs">Login</h1>
+<p class="font-body-lg text-body-lg font-bold border-b-4 border-on-background pb-xs inline-block">CalmFlow AI</p>
+</header>
+<div class="space-y-sm">
+<!-- Google OAuth Button -->
+<button class="w-full bg-surface-container-lowest border-4 border-on-background p-sm flex items-center justify-center gap-sm font-headline-md text-headline-md neobrutal-shadow-sm neobrutal-hover transition-all group">
+<span class="material-symbols-outlined text-4xl" data-icon="mail">mail</span>
+<span>Sign in with Google</span>
+</button>
+<div class="flex items-center gap-xs py-sm">
+<div class="h-1 flex-grow bg-on-background"></div>
+<span class="font-label-sm text-label-sm uppercase font-bold bg-on-background text-background px-xs">OR</span>
+<div class="h-1 flex-grow bg-on-background"></div>
+</div>
+<!-- Email Input -->
+<div class="space-y-xs">
+<label class="font-headline-md text-headline-md block uppercase tracking-tight">Email Address</label>
+<input class="w-full border-4 border-on-background bg-background p-sm font-body-lg text-body-lg focus:ring-0 focus:outline-none focus:bg-primary-fixed transition-colors placeholder:text-on-surface-variant" placeholder="you@example.com" type="email"/>
+</div>
+<!-- Password Input -->
+<div class="space-y-xs">
+<div class="flex justify-between items-end">
+<label class="font-headline-md text-headline-md block uppercase tracking-tight">Password</label>
+<a class="font-label-sm text-label-sm underline hover:text-primary transition-colors" href="#">Forgot?</a>
+</div>
+<input class="w-full border-4 border-on-background bg-background p-sm font-body-lg text-body-lg focus:ring-0 focus:outline-none focus:bg-primary-fixed transition-colors" placeholder="••••••••" type="password"/>
+</div>
+<!-- Checkbox -->
+<div class="flex items-center gap-xs py-xs">
+<div class="relative flex items-center">
+<input class="peer appearance-none w-8 h-8 border-4 border-on-background bg-background checked:bg-tertiary-fixed-dim transition-all cursor-pointer" id="remember" type="checkbox"/>
+<span class="material-symbols-outlined absolute pointer-events-none opacity-0 peer-checked:opacity-100 left-1 font-bold">check</span>
+</div>
+<label class="font-body-md text-body-md font-bold uppercase cursor-pointer" for="remember">Remember Me</label>
+</div>
+<!-- Primary Action -->
+<a href="../main_dashboard/code.html" class="w-full bg-primary border-4 border-on-background text-on-primary p-sm font-headline-md text-headline-md uppercase neobrutal-shadow neobrutal-hover transition-all mt-sm inline-block text-center">
+                        Access Workflow
+                    </a>
+</div>
+<footer class="mt-md pt-sm border-t-4 border-on-background flex flex-col md:flex-row justify-between items-center gap-sm">
+<p class="font-body-md text-body-md">New here?</p>
+<a href="../register_screen/code.html" class="bg-secondary text-on-secondary px-md py-xs border-4 border-on-background font-label-sm text-label-sm uppercase neobrutal-shadow-sm neobrutal-hover transition-all inline-block">
+                        Create Account
+                    </a>
+</footer>
+</div>
+<!-- Staggered Decorative Elements -->
+<div class="absolute -bottom-8 -right-8 w-48 h-12 bg-secondary-container border-4 border-on-background neobrutal-shadow flex items-center justify-center hidden md:flex">
+<span class="font-headline-md text-headline-md text-background uppercase tracking-widest">Aggressive</span>
+</div>
+<div class="mt-lg md:absolute md:-right-64 md:top-1/4 max-w-xs space-y-sm">
+<div class="bg-surface border-4 border-on-background p-sm neobrutal-shadow-sm rotate-2">
+<div class="flex items-center gap-xs mb-xs">
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+<span class="font-label-sm text-label-sm uppercase font-bold">AI Status</span>
+</div>
+<p class="font-body-md text-body-md leading-tight">System operational. 4.2k workflows processed in the last hour.</p>
+</div>
+<div class="bg-surface border-4 border-on-background p-sm neobrutal-shadow-sm -rotate-1">
+<img alt="Abstract UI pattern" class="w-full h-24 object-cover border-2 border-on-background mb-xs" data-alt="A high-contrast digital art piece featuring bold neon magenta and deep black geometric patterns. The style is neobrutalist with sharp, jagged edges and zero gradients, representing a high-energy technological workflow. Soft but direct studio lighting highlights the textures, creating a sense of physical presence within a modern light-mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlZbktY3RmSweW6bfiML4PtGM9uETt9oP_q9j-Nph-UbUM1c6RvGSIDYmiFqVdQde_bUmNQWElAPgbCjva9NIj_aLM216_b3ljpPXbX8CHB7iZfCzHAHkEsAnCYNf2xGaCcqLs5og392y5-R5KsE5-oGhsdNK18AGNpTBUK0Eec_-2EZYwJ2qGarArg7_lS-mDmULP8wj8iJ7aKIoYpFvaYkfPkVhY6pmCUDEnd5p3LWqCRw5-2HXO-Pa4HF1p9PRqJ0FL7RJctjM"/>
+<p class="font-label-sm text-label-sm italic opacity-75">"Finally, an AI that doesn't feel like a toy." - Early Adopter</p>
+</div>
+</div>
+</div>
+</main>
+<!-- SideNavBar suppression for login screen as per Shell Visibility Rule -->
+<footer class="p-margin text-center">
+<p class="font-label-sm text-label-sm uppercase opacity-60">© 2024 CalmFlow AI. No gradients allowed.</p>
+</footer>
+</body></html>

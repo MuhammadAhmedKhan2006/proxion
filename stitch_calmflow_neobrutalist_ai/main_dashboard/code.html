@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CalmFlow AI - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "surface-tint": "#a900a9",
+            "primary-container": "#ff00ff",
+            "on-tertiary-container": "#013300",
+            "primary-fixed-dim": "#ffabf3",
+            "tertiary-fixed-dim": "#02e600",
+            "background": "#fff7f9",
+            "tertiary": "#026e00",
+            "secondary-fixed": "#e0e0ff",
+            "on-tertiary-fixed": "#002200",
+            "secondary": "#0001c0",
+            "on-primary-fixed": "#380038",
+            "secondary-container": "#080cff",
+            "tertiary-fixed": "#77ff61",
+            "primary-fixed": "#ffd7f5",
+            "on-primary": "#ffffff",
+            "inverse-primary": "#ffabf3",
+            "primary": "#a900a9",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#810081",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#ffeff8",
+            "error-container": "#ffdad6",
+            "on-secondary-container": "#b6baff",
+            "surface-container-high": "#fae1f2",
+            "surface-container-highest": "#f4dcec",
+            "on-tertiary": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#bec2ff",
+            "inverse-surface": "#3b2c38",
+            "on-surface-variant": "#564052",
+            "on-secondary-fixed": "#00006e",
+            "surface-variant": "#f4dcec",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#015300",
+            "surface-dim": "#ebd3e4",
+            "on-surface": "#251723",
+            "on-background": "#251723",
+            "surface": "#fff7f9",
+            "outline-variant": "#dcbed4",
+            "surface-container": "#ffe7f7",
+            "on-secondary-fixed-variant": "#0000ef",
+            "outline": "#897083",
+            "tertiary-container": "#03a900",
+            "on-primary-container": "#510051",
+            "inverse-on-surface": "#ffebf8",
+            "surface-bright": "#fff7f9"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "24px",
+            "margin": "32px",
+            "xs": "8px",
+            "sm": "16px",
+            "md": "32px",
+            "unit": "4px",
+            "lg": "64px",
+            "xl": "128px"
+          },
+          "fontFamily": {
+            "display-xl": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "body-md": ["Space Mono"],
+            "label-sm": ["Space Mono"],
+            "body-lg": ["Space Mono"],
+            "headline-md": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "display-xl": ["120px", {"lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+            "headline-lg": ["64px", {"lineHeight": "100%", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "150%", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "100%", "fontWeight": "700"}],
+            "body-lg": ["18px", {"lineHeight": "150%", "fontWeight": "400"}],
+            "headline-md": ["32px", {"lineHeight": "110%", "fontWeight": "700"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+    }
+    .neobrutalist-shadow {
+      box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+    }
+    .neobrutalist-shadow-sm {
+      box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+    }
+    .neobrutalist-shadow-hover:hover {
+      transform: translate(4px, 4px);
+      box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+    }
+    .neobrutalist-shadow-active:active {
+      transform: translate(6px, 6px);
+      box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+    }
+    .doodle-path {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 0;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col z-40 h-full w-72 border-r-4 border-on-background bg-surface shadow-[8px_0px_0px_0px_rgba(0,0,0,1)] hidden md:flex">
+<div class="p-margin">
+<div class="font-display-xl text-headline-md text-on-surface underline decoration-tertiary-container decoration-4">CalmFlow AI</div>
+<p class="font-body-lg text-body-lg font-bold mt-xs opacity-70">Aggressively Organized</p>
+</div>
+<nav class="flex-1 mt-md">
+<!-- Active Tab: Dashboard -->
+<a class="bg-tertiary-container text-on-tertiary-container border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex items-center gap-4 p-4 m-2 hover:translate-x-1 transition-transform duration-100 ease-linear" href="../main_dashboard/code.html">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-body-lg text-body-lg font-bold">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 p-4 m-2 text-on-surface-variant hover:bg-surface-variant hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-transform duration-100 ease-linear" href="../micro_task_decomposer/code.html">
+<span class="material-symbols-outlined" data-icon="checklist">checklist</span>
+<span class="font-body-lg text-body-lg font-bold">Tasks</span>
+</a>
+<a class="flex items-center gap-4 p-4 m-2 text-on-surface-variant hover:bg-surface-variant hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-transform duration-100 ease-linear" href="../weekly_analytics/code.html">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span class="font-body-lg text-body-lg font-bold">Analytics</span>
+</a>
+<a class="flex items-center gap-4 p-4 m-2 text-on-surface-variant hover:bg-surface-variant hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-transform duration-100 ease-linear" href="../ai_daily_briefing/code.html">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-body-lg text-body-lg font-bold">AI Assistant</span>
+</a>
+<a class="flex items-center gap-4 p-4 m-2 text-on-surface-variant hover:bg-surface-variant hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-transform duration-100 ease-linear" href="../calm_mode/code.html">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-body-lg text-body-lg font-bold">Team</span>
+</a>
+</nav>
+<div class="p-4 m-2">
+<button class="w-full py-sm bg-primary border-4 border-on-background text-on-primary font-bold neobrutalist-shadow-sm hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all active:scale-95">
+        New Workflow
+      </button>
+</div>
+<div class="mt-auto border-t-4 border-on-background p-4 flex flex-col gap-2">
+<a class="flex items-center gap-4 p-2 text-on-surface-variant hover:underline" href="../404_not_found/code.html">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-sm text-label-sm">Help</span>
+</a>
+<a href="../landing_page/code.html" class="flex items-center gap-4 p-2 text-on-surface-variant hover:underline">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-sm text-label-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="md:ml-72 min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-30 bg-background flex justify-between items-center px-margin py-xs w-full border-b-4 border-on-background shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+<div class="flex items-center gap-4">
+<div class="md:hidden">
+<span class="material-symbols-outlined text-on-background text-headline-md" data-icon="menu">menu</span>
+</div>
+<h1 class="font-display-xl text-headline-md tracking-tighter text-on-background uppercase font-extrabold">DASHBOARD</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 border-2 border-on-background neobrutalist-shadow-sm bg-surface hover:translate-x-[2px] hover:translate-y-[2px] active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 border-2 border-on-background neobrutalist-shadow-sm bg-surface hover:translate-x-[2px] hover:translate-y-[2px] active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="User avatar with heavy 4px border" class="w-10 h-10 border-4 border-on-background rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA94lL9IAvSA55BexbtV4T0UH_4ZvbQ6q4ND2hnVBe7eVbbWwcqx-42dvrlgjC4CnoLiMLqrdHE8ja_64wxLw20wHVTiepIYIs_He3RD1ELl3fjpTX62MXKoR0iPWOuecd3d4RIGbhJmpbqYTiRon5ItH_ds1TJ0yprLeT-CuCeJYNwpYdEtyK7rA2ml9ZVuKEOe4sISYmFBF7w_fDKW2nw2MY7bKuayjundVKJKUVU0zzdigrvRrN9WKE_QS7Yd8t2j5zWgy51_tg"/>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-margin space-y-md">
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-md items-start">
+<!-- Today's Briefing (Staggered Orange Card) -->
+<section class="lg:col-span-7 bg-[#FF8C42] border-4 border-on-background neobrutalist-shadow p-md relative lg:-rotate-1">
+<div class="absolute -top-4 -left-4 bg-tertiary text-on-tertiary px-sm py-xs border-2 border-on-background font-bold text-label-sm">URGENT</div>
+<header class="flex justify-between items-center border-b-4 border-on-background pb-sm mb-md">
+<h2 class="font-headline-md text-headline-md uppercase">Today's Briefing</h2>
+<span class="material-symbols-outlined text-headline-md" data-icon="lightbulb">lightbulb</span>
+</header>
+<div class="space-y-sm">
+<p class="font-body-lg text-body-lg font-bold">You have 4 high-priority workflows pending AI review.</p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-on-background text-background px-sm py-xs font-bold text-label-sm">#workflow-alpha</span>
+<span class="bg-on-background text-background px-sm py-xs font-bold text-label-sm">#team-sync</span>
+<span class="bg-on-background text-background px-sm py-xs font-bold text-label-sm">#client-delivery</span>
+</div>
+</div>
+<div class="mt-md flex justify-end">
+<button class="bg-background border-4 border-on-background px-md py-sm font-bold neobrutalist-shadow-sm hover:translate-x-1 transition-all">TAKE ACTION</button>
+</div>
+<!-- Decorative Squiggle -->
+<svg class="absolute -bottom-8 -right-4 w-32 h-16 pointer-events-none opacity-40" viewbox="0 0 100 50">
+<path d="M5,40 C15,5 30,50 50,25 C70,0 85,45 95,10" fill="transparent" stroke="black" stroke-width="4"></path>
+</svg>
+</section>
+<!-- Quick Stats (Sketch Sparklines) -->
+<section class="lg:col-span-5 bg-surface border-4 border-on-background neobrutalist-shadow p-md lg:rotate-1">
+<h2 class="font-headline-md text-headline-md uppercase mb-md border-b-4 border-on-background pb-sm">Quick Stats</h2>
+<div class="space-y-lg">
+<div class="flex items-end justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Tasks Completed</p>
+<p class="font-display-xl text-headline-md leading-none">128</p>
+</div>
+<!-- Marker Sketch Sparkline -->
+<svg class="w-32 h-12" viewbox="0 0 100 40">
+<path d="M0,35 L10,30 L20,38 L30,10 L40,25 L50,5 L60,20 L70,15 L80,30 L90,10 L100,5" fill="transparent" stroke="#a900a9" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+</div>
+<div class="flex items-end justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">AI Efficiency</p>
+<p class="font-display-xl text-headline-md leading-none">94%</p>
+</div>
+<!-- Marker Sketch Sparkline 2 -->
+<svg class="w-32 h-12" viewbox="0 0 100 40">
+<path d="M0,20 L20,25 L40,15 L60,30 L80,10 L100,5" fill="transparent" stroke="#03a900" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+</div>
+</div>
+</section>
+<!-- Cognitive Load Meter (Doodle Style) -->
+<section class="lg:col-span-4 bg-tertiary-fixed-dim border-4 border-on-background neobrutalist-shadow p-md relative">
+<h2 class="font-headline-md text-headline-md uppercase mb-md">Cognitive Load</h2>
+<div class="relative h-48 flex items-center justify-center">
+<!-- Semi-circle meter doodle -->
+<svg class="w-full h-full" viewbox="0 0 200 100">
+<path d="M20,90 A80,80 0 0,1 180,90" fill="transparent" stroke="black" stroke-linecap="round" stroke-width="8"></path>
+<path class="doodle-path" d="M20,90 A80,80 0 0,1 140,25" fill="transparent" stroke="#a900a9" stroke-linecap="round" stroke-width="12"></path>
+<line stroke="black" stroke-linecap="round" stroke-width="6" x1="100" x2="135" y1="90" y2="30"></line>
+<circle cx="100" cy="90" fill="black" r="10"></circle>
+</svg>
+<div class="absolute bottom-4 text-center">
+<p class="font-display-xl text-headline-md">HIGH</p>
+<p class="font-label-sm text-label-sm uppercase">Time to delegate</p>
+</div>
+</div>
+</section>
+<!-- Quick Action chunky buttons -->
+<section class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-md">
+<button class="h-32 bg-primary-container text-on-primary-container border-4 border-on-background neobrutalist-shadow flex flex-col items-center justify-center gap-xs neobrutalist-shadow-hover transition-all group active:scale-95">
+<span class="material-symbols-outlined text-[48px]" data-icon="bolt">bolt</span>
+<span class="font-headline-md text-headline-md uppercase">Rush Run</span>
+</button>
+<button class="h-32 bg-secondary-container text-white border-4 border-on-background neobrutalist-shadow flex flex-col items-center justify-center gap-xs neobrutalist-shadow-hover transition-all group active:scale-95">
+<span class="material-symbols-outlined text-[48px]" data-icon="psychology">psychology</span>
+<span class="font-headline-md text-headline-md uppercase">Brain Dump</span>
+</button>
+<button class="h-32 bg-tertiary-container text-on-tertiary-container border-4 border-on-background neobrutalist-shadow flex flex-col items-center justify-center gap-xs neobrutalist-shadow-hover transition-all group active:scale-95">
+<span class="material-symbols-outlined text-[48px]" data-icon="auto_awesome_motion">auto_awesome_motion</span>
+<span class="font-headline-md text-headline-md uppercase">Batch Clear</span>
+</button>
+<button class="h-32 bg-error-container text-on-error-container border-4 border-on-background neobrutalist-shadow flex flex-col items-center justify-center gap-xs neobrutalist-shadow-hover transition-all group active:scale-95">
+<span class="material-symbols-outlined text-[48px]" data-icon="dangerous">dangerous</span>
+<span class="font-headline-md text-headline-md uppercase">Burn All</span>
+</button>
+</section>
+<!-- Asymmetric Workflow View -->
+<section class="lg:col-span-12 mt-lg">
+<div class="flex items-center gap-md mb-md">
+<h2 class="font-display-xl text-headline-md uppercase underline decoration-primary decoration-8 underline-offset-8">Active Workflows</h2>
+<div class="h-1 flex-1 bg-on-background"></div>
+</div>
+<div class="flex flex-col gap-lg">
+<!-- Staggered Card 1 -->
+<div class="flex flex-col md:flex-row items-center gap-sm md:gap-lg">
+<div class="w-full md:w-1/3 bg-surface border-4 border-on-background neobrutalist-shadow p-sm -rotate-2">
+<img alt="Generative pattern" class="w-full h-32 object-cover border-2 border-on-background mb-xs" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant pink and toxic green. The mood is serene yet technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC43o5jJKi223ABOW1dQXJypoIN4ZZkB2loLKkZAd4XHQ3Bq9Z6uCnC0xksv8Y12qzsIAq0eeI2wSIUsGD13KOIznWYgjWX3q74P8-ocjdjWGrgJiTfGWpgLLamXDULC5pFN1dmjicva8NWK-BF6Jf0lwd_M_oZRReau0eOFHK9k5gxkswQeKA0CbXdI0SCZ7PGzBpcGxKudVrQvHi4HQXyi-UJNjum-i27Bl9pEfMremgsAwU_1iUe4cOjI4-YG02PCaSr_IjmqGk"/>
+<h3 class="font-bold text-body-lg uppercase">System Audit v2.4</h3>
+<p class="text-label-sm opacity-70">Triggered by: AI Agent 09</p>
+</div>
+<span class="material-symbols-outlined text-headline-md rotate-90 md:rotate-0" data-icon="arrow_forward">arrow_forward</span>
+<div class="w-full md:w-1/3 bg-tertiary-fixed border-4 border-on-background neobrutalist-shadow p-sm rotate-1">
+<p class="font-body-md text-on-surface">Data scrubbing in progress. 45% complete. Identifying redundant loops in logic gate 04.</p>
+</div>
+<div class="w-full md:w-1/3 flex justify-center">
+<button class="bg-primary text-on-primary border-4 border-on-background px-md py-sm font-bold neobrutalist-shadow-sm hover:translate-x-1 active:translate-x-2 transition-all">PAUSE THOUGHT</button>
+</div>
+</div>
+<!-- Staggered Card 2 -->
+<div class="flex flex-col md:flex-row-reverse items-center gap-sm md:gap-lg">
+<div class="w-full md:w-1/3 bg-surface border-4 border-on-background neobrutalist-shadow p-sm rotate-2">
+<img alt="Tech desk" class="w-full h-32 object-cover border-2 border-on-background mb-xs" data-alt="Close-up of a high-tech desk workspace with several glowing monitors displaying complex data visualizations and neural network maps. The aesthetic is clean and organized but with a raw neobrutalist edge, featuring hard black borders and flat color blocks of magenta and lime. Sharp industrial lighting casts dramatic hard shadows across the metallic keyboard and abstract desk toys." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHfQfEi0VwjcvAlTxB4oyNDp9Y0N6CK4d2mCcw5Yqu-sNjM3iY3OPDmq3IauFNng_7gmhgDVoC2ImR_rgOAt6t4cr_n5qQd39S-ie19LpqlkcosAcRhzEMrqFn07SA4sPqlL7LvhNZTHET-HZAVMVVlhh9yYoXOXX5eotp25iUSWXFGDEPl51JhQOpEbojERk7SA23DK64jQtkt6MNbHwq0WzhMTHepRcnmVu9fw-KCws0IJo4jnc-vfnoCoyb_xBx2f7-dee3yBk"/>
+<h3 class="font-bold text-body-lg uppercase">Newsletter Gen</h3>
+<p class="text-label-sm opacity-70">Triggered by: Scheduler</p>
+</div>
+<span class="material-symbols-outlined text-headline-md rotate-90 md:rotate-180" data-icon="arrow_forward">arrow_forward</span>
+<div class="w-full md:w-1/3 bg-secondary-fixed border-4 border-on-background neobrutalist-shadow p-sm -rotate-1">
+<p class="font-body-md text-on-surface">Content synthesis completed. 1,240 words generated. Sentiment analysis: Aggressively Organized.</p>
+</div>
+<div class="w-full md:w-1/3 flex justify-center">
+<button class="bg-tertiary text-on-tertiary border-4 border-on-background px-md py-sm font-bold neobrutalist-shadow-sm hover:translate-x-1 active:translate-x-2 transition-all">PUBLISH NOW</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Mobile Bottom Navigation (Platform Pivot) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface border-t-4 border-on-background flex justify-around items-center py-xs z-50 shadow-[0_-8px_0px_0px_rgba(0,0,0,1)]">
+<a class="flex flex-col items-center gap-1 text-primary" href="../main_dashboard/code.html">
+<span class="material-symbols-outlined" data-icon="grid_view" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="../micro_task_decomposer/code.html">
+<span class="material-symbols-outlined" data-icon="checklist">checklist</span>
+<span class="font-label-sm text-label-sm">Tasks</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="../ai_daily_briefing/code.html">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-sm text-label-sm">AI</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="../notification_center/code.html">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Sets</span>
+</a>
+</nav>
+<!-- Contextual FAB (Only on Home/Dashboard) -->
+<button class="fixed bottom-margin right-margin z-50 md:bottom-lg md:right-lg w-16 h-16 bg-primary-container text-on-primary-container border-4 border-on-background rounded-full neobrutalist-shadow flex items-center justify-center hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all active:scale-90">
+<span class="material-symbols-outlined text-headline-md" data-icon="add" style="font-variation-settings: 'wght' 700;">add</span>
+</button>
+</main>
+<!-- Doodly SVG Overlays -->
+<svg class="fixed top-24 right-10 w-48 h-48 pointer-events-none z-10 hidden lg:block opacity-20" viewbox="0 0 200 200">
+<path d="M50,50 Q100,0 150,50 T150,150 T50,150 Z" fill="none" stroke="black" stroke-dasharray="10,5" stroke-width="2"></path>
+<path d="M100,100 L120,80 M120,80 L110,80 M120,80 L120,90" fill="none" stroke="black" stroke-width="3"></path>
+</svg>
+</body></html>
