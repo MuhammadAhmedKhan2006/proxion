@@ -33,3 +33,9 @@ build/
 # Temp files
 *.tmp
 *.temp
+
+# Planning folder
+_planning/
+
+# Archived variant files
+Archived/
