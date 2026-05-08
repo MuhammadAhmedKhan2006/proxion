@@ -122,6 +122,13 @@
     @keyframes draw {
       to { stroke-dashoffset: 0; }
     }
+    @media print {
+      aside, nav, header, .fixed, button, .neobrutalist-shadow, .neobrutalist-shadow-sm { box-shadow: none !important; }
+      aside, nav.md\\:hidden, .fixed { display: none !important; }
+      main { margin-left: 0 !important; }
+      body { background: white !important; }
+      .bg-primary-fixed, .bg-tertiary-fixed, .bg-secondary-fixed, .bg-surface-container-highest { background: #f5f5f5 !important; }
+    }
   </style>
 </head>
 <body class="bg-background text-on-background font-body-md overflow-x-hidden">
@@ -344,6 +351,98 @@
 </button>
 <!-- Decorative Background Image -->
 <div class="fixed top-20 right-10 -z-10 opacity-10 hidden xl:block">
-<img alt="Brutalist abstract patterns" class="w-64 border-4 border-on-background grayscale contrast-150" data-alt="A macro photograph of geometric concrete architecture under harsh, high-contrast sunlight, showcasing sharp angles and heavy shadows in a raw Neobrutalist style. The image is rendered in stark black and white with deep blacks and bright whites, creating a dramatic and organized structural aesthetic that aligns with the CalmFlow AI identity. The mood is industrial and powerful yet perfectly ordered." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATWyTbhzaQNALiFzJviBeEwvRrXshsuBCB7nSki8U-BU9sLQudp6pD4xC5sUhzY1x1z4jIup_sNgpdpQG6hAyRwPbD_-QJYoOg8o7atBiDz3fH_N4JA43fLAhSt62jVoeYTG76eYrYJqV2e7JYyuCgXnnsT7dpIRbgYPjBEbGiaZHKuTr6eu5mnaVAWL8lNGNYs3MdZoFWC6IXcDhqZaPnpUok7sOuROAnDMMcyJpvnQ5VAlwYv3RMA0y2JDg76B8d7aq0r5XqKjY"/>
+<img alt="Brutalist abstract patterns" class="w-64 border-4 border-on-background grayscale contrast-150" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATWyTbhzaQNALiFzJviBeEwvRrXshsuBCB7nSki8U-BU9sLQudp6pD4xC5sUhzY1x1z4jIup_sNgpdpQG6hAyRwPbD_-QJYoOg8o7atBiDz3fH_N4JA43fLAhSt62jVoeYTG76eYrYJqV2e7JYyuCgXnnsT7dpIRbgYPjBEbGiaZHKuTr6eu5mnaVAWL8lNGNYs3MdZoFWC6IXcDhqZaPnpUok7sOuROAnDMMcyJpvnQ5VAlwYv3RMA0y2JDg76B8d7aq0r5XqKjY"/>
 </div>
+
+<!-- Toast -->
+<div id="toast" class="fixed top-24 right-4 z-[100] hidden">
+  <div class="bg-on-background text-background border-4 border-on-background px-md py-sm font-bold font-body-md shadow-[8px_8px_0px_0px_rgba(0,0,0,0.3)] flex items-center gap-sm">
+    <span class="material-symbols-outlined text-tertiary-fixed-dim" id="toast-icon">check_circle</span>
+    <span id="toast-msg">Done!</span>
+  </div>
+</div>
+
+<script>
+  function showToast(msg, icon) {
+    var t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    document.getElementById('toast-icon').textContent = icon || 'check_circle';
+    t.classList.remove('hidden'); t.classList.add('flex');
+    setTimeout(function(){ t.classList.add('hidden'); t.classList.remove('flex'); }, 3000);
+  }
+
+  // DECOMPOSE TASK button
+  var decomposeBtn = document.querySelector('button.bg-secondary');
+  if (decomposeBtn) {
+    decomposeBtn.addEventListener('click', function() {
+      var textarea = document.querySelector('textarea');
+      var val = textarea ? textarea.value.trim() : '';
+      if (!val) {
+        showToast('Enter a task first!', 'warning');
+        textarea && textarea.focus();
+        return;
+      }
+      showToast('AI decomposing: "' + val.substring(0,30) + '..."', 'auto_awesome');
+      // Animate progress bar
+      var bar = document.querySelector('.bg-tertiary-container.border-r-4');
+      if (bar) {
+        bar.style.transition = 'width 2s ease';
+        bar.style.width = '100%';
+      }
+      var pct = document.querySelector('.font-headline-md.text-primary');
+      if (pct) {
+        var count = 64;
+        var iv = setInterval(function() {
+          count = Math.min(100, count + 3);
+          pct.textContent = count + '%';
+          if (count >= 100) { clearInterval(iv); showToast('Decomposition complete! 4 tasks generated.', 'check_circle'); }
+        }, 60);
+      }
+    });
+  }
+
+  // COMPLETE buttons
+  document.querySelectorAll('button.bg-white.border-2').forEach(function(btn) {
+    if (btn.textContent.trim() === 'COMPLETE') {
+      btn.addEventListener('click', function() {
+        var card = btn.closest('.bg-primary-fixed, .bg-tertiary-fixed, .bg-secondary-fixed, .bg-surface-container-highest');
+        if (card) {
+          card.style.opacity = '0.4';
+          card.style.transform = 'scale(0.97)';
+          btn.textContent = '✓ DONE';
+          btn.classList.add('bg-tertiary-fixed');
+        }
+        showToast('Task marked complete!', 'check_circle');
+      });
+    }
+  });
+
+  // EXPORT PDF — real browser print/save
+  document.querySelectorAll('button').forEach(function(btn) {
+    if (btn.textContent.trim() === 'EXPORT PDF') {
+      btn.addEventListener('click', function() {
+        showToast('Opening print dialog...', 'print');
+        setTimeout(function() { window.print(); }, 600);
+      });
+    }
+    if (btn.textContent.trim() === 'SYNC CALENDAR') {
+      btn.addEventListener('click', function() {
+        showToast('Tasks synced to calendar!', 'calendar_today');
+        // Open Google Calendar with tasks pre-filled
+        var tasks = [];
+        document.querySelectorAll('.font-headline-md.text-lg').forEach(function(h) { tasks.push(h.textContent.trim()); });
+        var text = encodeURIComponent('CalmFlow Tasks:\n' + tasks.join('\n'));
+        setTimeout(function() { window.open('https://calendar.google.com/calendar/r/eventedit?text=' + text, '_blank'); }, 800);
+      });
+    }
+  });
+
+  // FAB add button
+  var fab = document.querySelector('.fixed.bottom-margin.right-margin.md\\:bottom-md');
+  if (fab) fab.addEventListener('click', function() {
+    var ta = document.querySelector('textarea');
+    if (ta) { ta.focus(); ta.placeholder = 'Add your new task here...'; }
+    showToast('Ready for new task input!', 'add');
+  });
+</script>
 </body></html>

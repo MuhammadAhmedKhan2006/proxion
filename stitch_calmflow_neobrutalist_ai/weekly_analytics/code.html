@@ -1,4 +1,13 @@
 <!DOCTYPE html><html class="light" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>CalmFlow AI - Weekly Analytics</title><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Space+Mono:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><script id="tailwind-config">tailwind.config = {darkMode: "class",theme: {extend: {"colors": {"on-error": "#ffffff","surface-tint": "#a900a9","primary-container": "#ff00ff","on-tertiary-container": "#013300","primary-fixed-dim": "#ffabf3","tertiary-fixed-dim": "#02e600","background": "#fff7f9","tertiary": "#026e00","secondary-fixed": "#e0e0ff","on-tertiary-fixed": "#002200","secondary": "#0001c0","on-primary-fixed": "#380038","secondary-container": "#080cff","tertiary-fixed": "#77ff61","primary-fixed": "#ffd7f5","on-primary": "#ffffff","inverse-primary": "#ffabf3","primary": "#a900a9","on-secondary": "#ffffff","on-primary-fixed-variant": "#810081","surface-container-lowest": "#ffffff","surface-container-low": "#ffeff8","error-container": "#ffdad6","on-secondary-container": "#b6baff","surface-container-high": "#fae1f2","surface-container-highest": "#f4dcec","on-tertiary": "#ffffff","error": "#ba1a1a","secondary-fixed-dim": "#bec2ff","inverse-surface": "#3b2c38","on-surface-variant": "#564052","on-secondary-fixed": "#00006e","surface-variant": "#f4dcec","on-error-container": "#93000a","on-tertiary-fixed-variant": "#015300","surface-dim": "#ebd3e4","on-surface": "#251723","on-background": "#251723","surface": "#fff7f9","outline-variant": "#dcbed4","surface-container": "#ffe7f7","on-secondary-fixed-variant": "#0000ef","outline": "#897083","tertiary-container": "#03a900","on-primary-container": "#510051","inverse-on-surface": "#ffebf8","surface-bright": "#fff7f9"},"borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px"},"spacing": {"gutter": "24px","margin": "32px","xs": "8px","sm": "16px","md": "32px","unit": "4px","lg": "64px","xl": "128px"},"fontFamily": {"display-xl": ["Space Grotesk"],"headline-lg": ["Space Grotesk"],"body-md": ["Space Mono"],"label-sm": ["Space Mono"],"body-lg": ["Space Mono"],"headline-md": ["Space Grotesk"]},"fontSize": {"display-xl": ["120px", {"lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "700"}],"headline-lg": ["64px", {"lineHeight": "100%", "letterSpacing": "-0.02em", "fontWeight": "700"}],"body-md": ["16px", {"lineHeight": "150%", "fontWeight": "400"}],"label-sm": ["12px", {"lineHeight": "100%", "fontWeight": "700"}],"body-lg": ["18px", {"lineHeight": "150%", "fontWeight": "400"}],"headline-md": ["32px", {"lineHeight": "110%", "fontWeight": "700"}]}}}}</script><style>.material-symbols-outlined {font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;}.neo-shadow-lg { box-shadow: 8px 8px 0px 0px rgba(0,0,0,1); }.neo-shadow-sm { box-shadow: 4px 4px 0px 0px rgba(0,0,0,1); }.neo-border { border: 4px solid #251723; }.staggered-1 { transform: rotate(-1deg); }.staggered-2 { transform: rotate(1.5deg); }.marker-line {stroke-dasharray: 1000;stroke-dashoffset: 0;filter: drop-shadow(2px 2px 0px #000);}</style></head><body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<style>
+@media print {
+  aside, nav, .fixed, #share-modal, #toast { display: none !important; }
+  main { margin-left: 0 !important; }
+  body { background: white !important; }
+  .neo-shadow-lg, .neo-shadow-sm { box-shadow: none !important; }
+  .staggered-1, .staggered-2 { transform: none !important; }
+}
+</style>
 <!-- Sidebar (Desktop) -->
 <aside class="hidden md:flex fixed left-0 top-0 h-screen w-72 flex-col z-40 bg-surface border-r-4 border-on-background shadow-[8px_0px_0px_0px_rgba(0,0,0,1)]">
   <div class="p-md flex flex-col gap-xs"><h1 class="font-display-xl text-headline-md text-on-surface underline decoration-tertiary-container decoration-4">CalmFlow AI</h1><p class="font-body-lg text-body-lg font-bold text-on-surface-variant">Aggressively Organized</p></div>
@@ -82,4 +91,122 @@
   <a href="../ai_daily_briefing/code.html" class="flex flex-col items-center gap-1 text-on-surface-variant"><span class="material-symbols-outlined">auto_awesome</span><span class="text-[10px] font-bold">AI</span></a>
 </nav>
 <div class="fixed bottom-10 right-10 pointer-events-none opacity-20"><svg height="200" viewBox="0 0 200 200" width="200"><path d="M10,100 Q50,10 100,100 T190,100" fill="none" stroke="black" stroke-width="4"></path><path d="M50,50 L70,70 M70,50 L50,70" stroke="black" stroke-width="4"></path><circle cx="150" cy="150" fill="none" r="20" stroke="black" stroke-width="4"></circle></svg></div>
+
+<!-- Toast -->
+<div id="toast" class="fixed top-24 right-4 z-[100] hidden">
+  <div class="bg-on-background text-background border-4 border-on-background px-md py-sm font-bold font-body-md shadow-[8px_8px_0px_0px_rgba(0,0,0,0.3)] flex items-center gap-sm">
+    <span class="material-symbols-outlined text-tertiary-fixed-dim" id="toast-icon">check_circle</span>
+    <span id="toast-msg">Done!</span>
+  </div>
+</div>
+
+<!-- Share / Collaboration Modal -->
+<div id="share-modal" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/50">
+  <div class="bg-background border-4 border-on-background p-lg shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] max-w-md w-full mx-4 relative">
+    <button onclick="closeModal('share-modal')" class="absolute top-4 right-4 border-2 border-on-background p-1 hover:bg-primary-container"><span class="material-symbols-outlined">close</span></button>
+    <h3 class="font-headline-md text-headline-md uppercase mb-xs border-b-4 border-on-background pb-xs">Share Analytics</h3>
+    <p class="font-body-md text-on-surface-variant mb-md">Share your weekly report with your team.</p>
+    <div class="space-y-sm">
+      <div>
+        <label class="font-label-sm uppercase block mb-xs">Team Member Email</label>
+        <input id="share-email" type="email" class="w-full border-4 border-on-background p-sm font-body-md focus:outline-none focus:bg-tertiary-fixed transition-colors" placeholder="teammate@company.com"/>
+      </div>
+      <div>
+        <label class="font-label-sm uppercase block mb-xs">Message (optional)</label>
+        <textarea id="share-message" class="w-full border-4 border-on-background p-sm font-body-md focus:outline-none focus:bg-primary-fixed transition-colors h-20" placeholder="Check out this week's analytics..."></textarea>
+      </div>
+      <div class="border-4 border-on-background p-sm bg-surface-container-low">
+        <p class="font-label-sm uppercase mb-xs">Share via</p>
+        <div class="flex gap-sm flex-wrap">
+          <button onclick="shareVia('email')" class="border-2 border-on-background px-sm py-xs font-bold font-label-sm hover:bg-primary-fixed transition-colors">📧 Email</button>
+          <button onclick="shareVia('slack')" class="border-2 border-on-background px-sm py-xs font-bold font-label-sm hover:bg-secondary-fixed transition-colors">💬 Slack</button>
+          <button onclick="shareVia('copy')" class="border-2 border-on-background px-sm py-xs font-bold font-label-sm hover:bg-tertiary-fixed transition-colors">🔗 Copy Link</button>
+        </div>
+      </div>
+    </div>
+    <button onclick="sendShare()" class="w-full mt-lg bg-secondary text-on-secondary border-4 border-on-background py-sm font-bold uppercase hover:translate-x-1 hover:translate-y-1 transition-all">SEND REPORT</button>
+  </div>
+</div>
+
+<script>
+  function showToast(msg, icon) {
+    var t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    document.getElementById('toast-icon').textContent = icon || 'check_circle';
+    t.classList.remove('hidden'); t.classList.add('flex');
+    setTimeout(function(){ t.classList.add('hidden'); t.classList.remove('flex'); }, 3000);
+  }
+  function openModal(id) { var m=document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); }
+  function closeModal(id) { var m=document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+  function shareVia(method) {
+    var email = document.getElementById('share-email').value;
+    var msg = document.getElementById('share-message').value || "Check out this week's CalmFlow AI analytics!";
+    var reportUrl = window.location.href;
+    if (method === 'email') {
+      window.open('mailto:' + email + '?subject=CalmFlow AI Weekly Analytics&body=' + encodeURIComponent(msg + '\n\n' + reportUrl));
+      showToast('Opening email client...', 'mail');
+    } else if (method === 'slack') {
+      window.open('https://slack.com/', '_blank');
+      showToast('Opening Slack...', 'chat');
+    } else if (method === 'copy') {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(reportUrl).then(function(){ showToast('Link copied!', 'content_copy'); });
+      } else { showToast('Link: ' + reportUrl, 'link'); }
+    }
+  }
+
+  function sendShare() {
+    var email = document.getElementById('share-email').value.trim();
+    if (!email) { showToast('Enter an email address!', 'warning'); return; }
+    var msg = document.getElementById('share-message').value || "Check out this week's CalmFlow AI analytics!";
+    window.open('mailto:' + email + '?subject=CalmFlow AI Weekly Analytics Report&body=' + encodeURIComponent(msg + '\n\nView: ' + window.location.href));
+    closeModal('share-modal');
+    showToast('Report sent to ' + email + '!', 'send');
+  }
+
+  var weeklyData = "M0,150 Q100,50 200,160 T400,80 T600,120 T800,40";
+  var monthlyData = "M0,170 Q80,140 160,100 T320,60 T480,90 T640,30 T800,50";
+  var chartPath = document.querySelector('path.marker-line');
+  var weeklyBtn = document.querySelectorAll('.neo-border.px-xs')[0];
+  var monthlyBtn = document.querySelectorAll('.neo-border.px-xs')[1];
+
+  if (weeklyBtn) weeklyBtn.addEventListener('click', function() {
+    if (chartPath) { chartPath.setAttribute('d', weeklyData); chartPath.setAttribute('stroke','#ff00ff'); }
+    weeklyBtn.classList.remove('opacity-50','bg-primary-fixed'); weeklyBtn.classList.add('bg-tertiary-fixed-dim');
+    if (monthlyBtn) { monthlyBtn.classList.add('opacity-50'); monthlyBtn.classList.remove('bg-primary-fixed'); }
+    showToast('Showing weekly data', 'query_stats');
+  });
+
+  if (monthlyBtn) monthlyBtn.addEventListener('click', function() {
+    if (chartPath) { chartPath.setAttribute('d', monthlyData); chartPath.setAttribute('stroke','#0001c0'); }
+    monthlyBtn.classList.remove('opacity-50'); monthlyBtn.classList.add('bg-primary-fixed');
+    if (weeklyBtn) { weeklyBtn.classList.add('opacity-50'); weeklyBtn.classList.remove('bg-tertiary-fixed-dim'); }
+    showToast('Showing monthly data', 'calendar_month');
+  });
+
+  // Bottom action buttons
+  document.querySelectorAll('.md\\:col-span-12 button').forEach(function(btn) {
+    var txt = btn.querySelector('.font-headline-md') ? btn.querySelector('.font-headline-md').textContent.trim() : btn.textContent.trim();
+    if (txt.includes('EXPORT PDF')) {
+      btn.addEventListener('click', function() {
+        showToast('Opening print/save dialog...', 'print');
+        setTimeout(function() { window.print(); }, 600);
+      });
+    } else if (txt.includes('SHARE TEAM')) {
+      btn.addEventListener('click', function() { openModal('share-modal'); });
+    } else if (txt.includes('CALIBRATE AI')) {
+      btn.addEventListener('click', function() {
+        showToast('AI calibration started...', 'tune');
+        var btn2 = btn;
+        btn2.disabled = true;
+        btn2.style.opacity = '0.6';
+        setTimeout(function(){
+          showToast('AI recalibrated! Efficiency +3%', 'auto_awesome');
+          btn2.disabled = false; btn2.style.opacity = '1';
+        }, 2500);
+      });
+    }
+  });
+</script>
 </body></html>

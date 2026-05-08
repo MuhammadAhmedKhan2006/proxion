@@ -101,4 +101,71 @@
   <a href="../weekly_analytics/code.html" class="flex flex-col items-center gap-1 text-on-surface-variant"><span class="material-symbols-outlined">query_stats</span><span class="text-[10px] uppercase">Stats</span></a>
   <a href="../ai_daily_briefing/code.html" class="flex flex-col items-center gap-1 text-primary font-bold"><span class="material-symbols-outlined">auto_awesome</span><span class="text-[10px] uppercase">AI</span></a>
 </nav>
+
+<!-- Toast -->
+<div id="toast" class="fixed top-24 right-4 z-[100] hidden">
+  <div class="bg-on-background text-background border-4 border-on-background px-md py-sm font-bold font-body-md shadow-[8px_8px_0px_0px_rgba(0,0,0,0.3)] flex items-center gap-sm">
+    <span class="material-symbols-outlined text-tertiary-fixed-dim" id="toast-icon">check_circle</span>
+    <span id="toast-msg">Done!</span>
+  </div>
+</div>
+
+<!-- Re-Plan Modal -->
+<div id="replan-modal" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/50">
+  <div class="bg-background border-4 border-on-background p-lg shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] max-w-md w-full mx-4 relative">
+    <button onclick="closeModal('replan-modal')" class="absolute top-4 right-4 border-2 border-on-background p-1 hover:bg-primary-container"><span class="material-symbols-outlined">close</span></button>
+    <h3 class="font-headline-md text-headline-md uppercase mb-md border-b-4 border-on-background pb-xs">Re-Plan Today</h3>
+    <div class="space-y-sm">
+      <div class="border-4 border-on-background p-sm bg-surface-container-low">
+        <p class="font-label-sm uppercase mb-xs">Priority Focus</p>
+        <select class="w-full bg-white border-2 border-on-background p-xs font-body-md focus:outline-none">
+          <option>Deep Work: Algorithm Optimization</option>
+          <option>Quarterly Revenue Analysis</option>
+          <option>Team Lead Review</option>
+          <option>Client Delivery</option>
+        </select>
+      </div>
+      <div class="border-4 border-on-background p-sm bg-surface-container-low">
+        <p class="font-label-sm uppercase mb-xs">Start Time</p>
+        <input type="time" value="09:00" class="w-full bg-white border-2 border-on-background p-xs font-body-md focus:outline-none"/>
+      </div>
+    </div>
+    <button onclick="showToast('Day re-planned by AI!','auto_awesome'); closeModal('replan-modal')" class="w-full mt-lg bg-primary-container text-on-primary-container border-4 border-on-background py-sm font-bold uppercase hover:translate-x-1 hover:translate-y-1 transition-all">APPLY RE-PLAN</button>
+  </div>
+</div>
+
+<script>
+  function showToast(msg, icon) {
+    var t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    document.getElementById('toast-icon').textContent = icon || 'check_circle';
+    t.classList.remove('hidden'); t.classList.add('flex');
+    setTimeout(function(){ t.classList.add('hidden'); t.classList.remove('flex'); }, 3000);
+  }
+  function openModal(id) { var m=document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); }
+  function closeModal(id) { var m=document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+  // START DAY
+  document.querySelectorAll('button').forEach(function(btn) {
+    var txt = btn.textContent.trim();
+    if (txt.includes('START DAY')) {
+      btn.addEventListener('click', function() {
+        showToast('Day started! Entering focus mode...', 'play_arrow');
+        setTimeout(function(){ window.location.href = '../calm_mode/code.html'; }, 1500);
+      });
+    }
+    if (txt.includes('RE-PLAN')) {
+      btn.addEventListener('click', function() { openModal('replan-modal'); });
+    }
+    if (txt.includes('EXPORT')) {
+      btn.addEventListener('click', function() { showToast('Daily brief exported to PDF!', 'download'); });
+    }
+  });
+
+  // NEW TASK FAB
+  var fab = document.querySelector('.fixed.bottom-margin');
+  if (fab) fab.addEventListener('click', function() {
+    window.location.href = '../micro_task_decomposer/code.html';
+  });
+</script>
 </body></html>
